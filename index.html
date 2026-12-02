@@ -1,0 +1,2022 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Claudinha</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Claudinha"></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#FFF0F5">
+
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:          #FFF0F5;
+  --bg-mid:      #F5F0FF;
+  --rose:        #D4507A;
+  --pink:        #E8547A;
+  --lavender:    #9B8EC4;
+  --peach:       #FFB4A0;
+  --blue:        #5B8DEF;
+  --green:       #3DBFA0;
+  --orange:      #FF8C42;
+  --glass:       rgba(255,255,255,0.55);
+  --glass-md:    rgba(255,255,255,0.70);
+  --glass-hi:    rgba(255,255,255,0.85);
+  --border:      rgba(200,180,220,0.35);
+  --shine:       rgba(255,255,255,0.90);
+  --t1:          #1A1025;
+  --t2:          #6B5B7B;
+  --t3:          #A89AB8;
+  --sf: -apple-system,"SF Pro Display","SF Pro Text","Helvetica Neue",Arial,sans-serif;
+}
+
+html, body { height: 100%; overflow: hidden; background: var(--bg); color: var(--t1); font-family: var(--sf); -webkit-font-smoothing: antialiased; }
+body { display: flex; justify-content: center; align-items: center; }
+
+/* ── Phone shell ── */
+.phone {
+  width: 390px; max-width: 100%; height: 844px;
+  position: relative; overflow: hidden; border-radius: 54px;
+  background: var(--bg);
+  box-shadow: 0 0 0 1px rgba(200,180,220,0.4), 0 40px 120px rgba(180,150,200,0.25), inset 0 0 0 1px rgba(255,255,255,0.9);
+}
+@media (max-height: 900px) {
+  .phone { height: 100dvh; border-radius: 0; }
+  body { align-items: flex-start; }
+}
+
+/* ── Ambient glows ── */
+.amb { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+.amb::before { content: ''; position: absolute; top: -15%; left: 15%; width: 65%; height: 55%; background: radial-gradient(ellipse, rgba(232,84,122,0.18) 0%, transparent 70%); filter: blur(50px); }
+.amb::after  { content: ''; position: absolute; top: 35%; left: -15%; width: 55%; height: 45%; background: radial-gradient(ellipse, rgba(155,142,196,0.20) 0%, transparent 70%); filter: blur(55px); }
+.amb-o { position: absolute; bottom: 18%; right: -8%; width: 50%; height: 38%; background: radial-gradient(ellipse, rgba(255,180,160,0.15) 0%, transparent 70%); filter: blur(44px); pointer-events: none; z-index: 0; }
+
+/* ── Screens ── */
+.screen { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; opacity: 0; pointer-events: none; transition: opacity 0.28s ease, transform 0.28s ease; transform: translateY(12px); }
+.screen.active { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+/* ── Scrollable area ── */
+.scroll { flex: 1; overflow-y: auto; scrollbar-width: none; padding-bottom: 8px; }
+.scroll::-webkit-scrollbar { display: none; }
+
+/* ── Status bar ── */
+.sbar { display: flex; justify-content: space-between; align-items: center; padding: 16px 32px 0; font-size: 15px; font-weight: 600; letter-spacing: -0.01em; flex-shrink: 0; }
+.sbar-icons { display: flex; gap: 5px; align-items: center; opacity: 0.75; }
+
+/* ── Pill nav ── */
+.pill-nav { flex-shrink:0; display:flex; align-items:center; justify-content:center; gap:6px; padding:10px 20px calc(10px + env(safe-area-inset-bottom, 16px)); background:rgba(255,245,250,0.75); backdrop-filter:blur(40px); -webkit-backdrop-filter:blur(40px); border-top:1px solid rgba(200,180,220,0.25); z-index:20; }
+.pill-wrap { display:flex; align-items:center; background:rgba(255,255,255,0.70); border:1px solid rgba(200,180,220,0.35); border-radius:32px; padding:5px; gap:4px; backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px); box-shadow:0 2px 16px rgba(180,150,200,0.12); }
+.pill-tab { width:46px; height:38px; display:flex; align-items:center; justify-content:center; border-radius:24px; font-size:19px; cursor:pointer; user-select:none; transition:background 0.2s, transform 0.1s; color:var(--t3); }
+.pill-tab.active { background:rgba(212,80,122,0.12); color:var(--pink); }
+.pill-tab:active { transform:scale(0.91); }
+.pill-center { width:52px; height:52px; border-radius:50%; margin:0 4px; background:linear-gradient(135deg,var(--rose),var(--pink) 50%,var(--lavender)); display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:800; color:#fff; letter-spacing:-0.05em; box-shadow:0 0 18px rgba(212,80,122,0.45),0 4px 20px rgba(180,100,140,0.25); cursor:pointer; user-select:none; position:relative; overflow:hidden; transition:transform 0.1s; flex-shrink:0; }
+.pill-center::before { content:''; position:absolute; top:3px; left:6px; right:6px; height:40%; border-radius:50%; background:linear-gradient(180deg,rgba(255,255,255,0.35) 0%,transparent 100%); }
+.pill-center:active { transform:scale(0.93); }
+
+/* ── Glass card ── */
+.card {
+  margin: 11px 16px 0;
+  border-radius: 22px;
+  background: var(--glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px);
+  position: relative; overflow: hidden;
+}
+.card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent 0%, var(--shine) 40%, var(--shine) 60%, transparent 100%); }
+.card-inner { padding: 18px 20px; }
+
+/* ── Header row ── */
+.hdr { display: flex; justify-content: space-between; align-items: center; padding: 15px 24px 0; flex-shrink: 0; }
+.logo-area { display: flex; align-items: center; gap: 11px; }
+.logo-mark {
+  width: 40px; height: 40px; border-radius: 13px;
+  background: linear-gradient(145deg, rgba(212,80,122,0.25), rgba(232,84,122,0.14), rgba(155,142,196,0.20));
+  border: 1px solid var(--border); backdrop-filter: blur(20px);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: inset 0 0 0 0.5px rgba(200,180,220,0.35), 0 6px 24px rgba(212,80,122,0.15), inset 0 1px 0 rgba(255,255,255,0.7);
+  position: relative; overflow: hidden;
+}
+.logo-mark::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 50%; border-radius: 13px 13px 0 0; background: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, transparent 100%); }
+.logo-c { font-size: 22px; font-weight: 700; letter-spacing: -0.04em; background: linear-gradient(135deg, #fff 0%, rgba(255,255,255,0.95) 50%, rgba(255,230,240,0.9) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; position: relative; z-index: 1; line-height: 1; padding-bottom: 1px; }
+.logo-name { font-size: 19px; font-weight: 600; letter-spacing: -0.03em; }
+.hdr-btn { width: 36px; height: 36px; border-radius: 50%; background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(20px); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); }
+
+/* ── Toggle ── */
+.toggle-wrap { padding: 13px 24px 0; flex-shrink: 0; }
+.toggle { display: flex; background: rgba(255,255,255,0.50); border: 1px solid var(--border); border-radius: 22px; padding: 3px; position: relative; backdrop-filter: blur(20px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.7); }
+.tgl-pill { position: absolute; top: 3px; left: 3px; width: calc(50% - 3px); height: calc(100% - 6px); border-radius: 19px; background: linear-gradient(135deg, var(--rose), var(--pink) 55%, var(--lavender)); box-shadow: 0 2px 14px rgba(212,80,122,0.38), inset 0 1px 0 rgba(255,255,255,0.35); transition: transform 0.38s cubic-bezier(0.34,1.56,0.64,1), background 0.3s; }
+.toggle.eleven .tgl-pill { transform: translateX(100%); background: linear-gradient(135deg, var(--blue), #3A6FD8); box-shadow: 0 2px 14px rgba(91,141,239,0.48), inset 0 1px 0 rgba(255,255,255,0.25); }
+.tgl-btn { flex: 1; position: relative; z-index: 1; text-align: center; padding: 9px 0; font-size: 14px; font-weight: 500; letter-spacing: -0.015em; color: var(--t2); cursor: pointer; transition: color 0.25s; user-select: none; }
+.tgl-btn.on { color: #fff; font-weight: 600; }
+
+/* ── Eyebrow ── */
+.eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--pink); margin-bottom: 10px; display: flex; align-items: center; gap: 7px; }
+.eyebrow::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 8px var(--pink); flex-shrink: 0; }
+.eyebrow.orange { color: var(--orange); }
+.eyebrow.orange::before { background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+.eyebrow.blue { color: var(--blue); }
+.eyebrow.blue::before { background: var(--blue); box-shadow: 0 0 8px var(--blue); }
+
+/* ── Briefing ── */
+.greet { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
+.date-sub { font-size: 14px; color: var(--t2); margin-top: 3px; font-weight: 400; letter-spacing: -0.01em; }
+.wtemp { font-size: 28px; font-weight: 300; letter-spacing: -0.03em; line-height: 1; }
+.wcity { font-size: 11px; color: var(--t3); margin-top: 2px; }
+
+.stats-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; margin-top: 14px; background: rgba(200,180,220,0.12); border-radius: 14px; overflow: hidden; }
+.stat { background: rgba(255,255,255,0.50); padding: 11px 6px; text-align: center; }
+.stat-v { font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: var(--t1); font-variant-numeric: tabular-nums; }
+.stat-v.g { color: var(--green); }
+.stat-l { font-size: 10px; color: var(--t3); margin-top: 2px; }
+.card-link { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; font-size: 13px; color: var(--pink); font-weight: 500; letter-spacing: -0.01em; cursor: pointer; }
+
+/* ── Goal bars ── */
+.goal-row { display: flex; align-items: flex-start; gap: 11px; padding: 10px 0; border-bottom: 1px solid rgba(200,180,220,0.2); }
+.goal-row:last-child { border-bottom: none; padding-bottom: 0; }
+.goal-row:first-child { padding-top: 0; }
+.g-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+.g-body { flex: 1; }
+.g-head { display: flex; justify-content: space-between; align-items: center; }
+.g-name { font-size: 14px; font-weight: 500; letter-spacing: -0.01em; }
+.g-pct { font-size: 13px; font-weight: 600; letter-spacing: -0.01em; color: var(--t2); }
+.g-bar-wrap { height: 3px; border-radius: 2px; background: rgba(200,180,220,0.2); margin-top: 6px; }
+.g-bar { height: 3px; border-radius: 2px; }
+
+/* ── Verse ── */
+.verse-text { font-size: 17px; font-weight: 400; font-style: italic; line-height: 1.5; letter-spacing: -0.01em; }
+.verse-ref { font-size: 12px; color: var(--t3); margin-top: 4px; }
+.v-heart { position: absolute; top: 14px; right: 14px; width: 30px; height: 30px; border-radius: 50%; background: rgba(212,80,122,0.10); border: 1px solid rgba(212,80,122,0.18); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; transition: transform 0.15s; }
+.v-heart:active { transform: scale(0.88); }
+.v-glow { position: absolute; top: -30%; right: -10%; width: 60%; height: 80%; background: radial-gradient(ellipse, rgba(254,197,232,0.07) 0%, transparent 70%); pointer-events: none; }
+
+/* ── Claudinha orb card ── */
+.c-card {
+  margin: 11px 16px 0; border-radius: 22px; padding: 16px 18px;
+  background: linear-gradient(135deg, rgba(212,80,122,0.08), rgba(155,142,196,0.08));
+  border: 1px solid rgba(200,180,220,0.35); backdrop-filter: blur(32px); -webkit-backdrop-filter: blur(32px);
+  display: flex; align-items: center; gap: 14px; cursor: pointer; position: relative; overflow: hidden;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.7); transition: background 0.2s;
+}
+.c-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent); }
+.c-card:active { background: linear-gradient(135deg, rgba(212,80,122,0.13), rgba(155,142,196,0.13)); }
+.c-orb { flex-shrink: 0; width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg, var(--rose), var(--pink) 50%, var(--lavender)); box-shadow: 0 0 20px rgba(212,80,122,0.35); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; color: #fff; letter-spacing: -0.05em; position: relative; }
+.c-orb::after { content: ''; position: absolute; top: 3px; left: 5px; right: 5px; height: 40%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, transparent 100%); }
+.orb-ring { position: absolute; inset: -4px; border-radius: 50%; border: 1.5px solid transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, conic-gradient(from 0deg, var(--rose), var(--pink), var(--lavender), var(--rose)) border-box; animation: spin 4s linear infinite; opacity: 0.55; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.c-label { font-size: 11px; color: var(--t3); font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
+.c-prompt { font-size: 15px; color: var(--t2); margin-top: 2px; letter-spacing: -0.01em; }
+
+/* ── Quick actions ── */
+.sec-hdr { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px 8px; }
+.sec-title { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t3); }
+.sec-link { font-size: 13px; color: var(--blue); cursor: pointer; font-weight: 500; }
+
+.q-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; padding: 0 16px; }
+.q-btn { border-radius: 20px; background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); padding: 15px 8px 13px; display: flex; flex-direction: column; align-items: center; gap: 9px; cursor: pointer; position: relative; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,0.08); transition: transform 0.12s, background 0.2s; user-select: none; }
+.q-btn::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent); }
+.q-btn:active { transform: scale(0.94); background: var(--glass-md); }
+.q-ico { width: 42px; height: 42px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-size: 20px; border: 1px solid rgba(255,255,255,0.10); }
+.qi-a { background: rgba(18,125,230,0.18); }
+.qi-t { background: rgba(212,80,122,0.14); }
+.qi-h { background: rgba(255,140,66,0.18); }
+.qi-tr{ background: rgba(52,211,153,0.18); }
+.qi-f { background: rgba(255,140,66,0.15); }
+.qi-r { background: rgba(52,211,153,0.15); }
+.q-lbl { font-size: 11px; font-weight: 500; letter-spacing: -0.01em; color: var(--t2); }
+
+/* ── Event chips ── */
+.ev-strip { display: flex; gap: 10px; padding: 0 16px; overflow-x: auto; scrollbar-width: none; }
+.ev-strip::-webkit-scrollbar { display: none; }
+.ev-chip { flex-shrink: 0; border-radius: 18px; background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(28px); -webkit-backdrop-filter: blur(28px); padding: 12px 14px; display: flex; flex-direction: column; gap: 4px; min-width: 138px; position: relative; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); }
+.ev-chip::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; }
+.ev-chip.r::before { background: var(--rose); box-shadow: 0 0 8px var(--rose); }
+.ev-chip.b::before { background: var(--blue); box-shadow: 0 0 8px var(--blue); }
+.ev-chip.o::before { background: var(--orange); box-shadow: 0 0 8px var(--orange); }
+.ev-chip.g::before { background: var(--green); box-shadow: 0 0 8px var(--green); }
+.ev-time { font-size: 10px; color: var(--t3); font-weight: 500; }
+.ev-name { font-size: 13px; color: var(--t1); font-weight: 600; letter-spacing: -0.02em; }
+.ev-sub  { font-size: 11px; color: var(--t3); }
+
+/* ── PAGE TITLE ── */
+.page-title { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; padding: 14px 24px 0; flex-shrink: 0; }
+
+/* ── Back button ── */
+.back-btn { display: flex; align-items: center; gap: 5px; padding: 10px 20px 0; color: var(--pink); font-size: 15px; font-weight: 500; cursor: pointer; flex-shrink: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+.back-btn:active { opacity: 0.6; }
+.back-arrow { font-size: 18px; line-height: 1; }
+
+/* ════════════════════════════
+   AGENDA SCREEN
+   ════════════════════════════ */
+.agenda-day { margin: 0 16px 0; }
+.agenda-day-hdr { display: flex; align-items: center; gap: 10px; padding: 14px 0 8px; }
+.agenda-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.agenda-day-label { font-size: 13px; font-weight: 600; letter-spacing: 0.03em; text-transform: uppercase; color: var(--t3); }
+.agenda-day-date  { font-size: 13px; color: var(--t2); font-weight: 500; }
+
+.agenda-item { display: flex; align-items: stretch; gap: 12px; margin-bottom: 8px; cursor: pointer; }
+.agenda-time-col { width: 44px; flex-shrink: 0; text-align: right; }
+.agenda-time { font-size: 12px; color: var(--t3); font-weight: 500; padding-top: 14px; font-variant-numeric: tabular-nums; }
+.agenda-block { flex: 1; border-radius: 16px; background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(20px); padding: 12px 14px; position: relative; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); transition: background 0.15s; }
+.agenda-block:active { background: var(--glass-md); }
+.agenda-block::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%; border-radius: 0; }
+.agenda-block.red::before   { background: var(--rose); }
+.agenda-block.blue::before  { background: var(--blue); }
+.agenda-block.orange::before{ background: var(--orange); }
+.agenda-block.green::before { background: var(--green); }
+.agenda-block.pink::before  { background: var(--pink); }
+.a-title { font-size: 14px; font-weight: 600; letter-spacing: -0.02em; }
+.a-sub   { font-size: 12px; color: var(--t2); margin-top: 2px; }
+.a-tag   { display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 8px; margin-top: 6px; letter-spacing: 0.03em; }
+.tag-v  { background: rgba(212,80,122,0.15); color: var(--rose); }
+.tag-e  { background: rgba(232,84,122,0.12); color: var(--pink); }
+.tag-p  { background: rgba(52,211,153,0.15); color: var(--green); }
+
+/* Week day selector */
+.week-strip { display: flex; gap: 6px; padding: 12px 16px 0; overflow-x: auto; scrollbar-width: none; }
+.week-strip::-webkit-scrollbar { display: none; }
+.week-day { flex-shrink: 0; width: 44px; border-radius: 14px; background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(20px); padding: 8px 0; text-align: center; cursor: pointer; transition: background 0.22s, border-color 0.22s, box-shadow 0.22s; -webkit-tap-highlight-color: transparent; }
+.week-day.sel { background: linear-gradient(135deg, var(--rose), var(--pink)); border-color: transparent; box-shadow: 0 4px 16px rgba(212,80,122,0.38); }
+.wd-name { font-size: 10px; font-weight: 600; letter-spacing: 0.04em; color: var(--t3); transition: color 0.2s; }
+.week-day.sel .wd-name { color: rgba(255,255,255,0.75); }
+.wd-num { font-size: 18px; font-weight: 700; color: var(--t1); letter-spacing: -0.02em; transition: color 0.2s; }
+.week-day.sel .wd-num { color: #fff; }
+
+/* Add event button */
+.add-event-btn { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 4px 16px 8px; border-radius: 16px; background: rgba(255,255,255,0.4); border: 1px dashed rgba(200,180,220,0.3); padding: 13px; cursor: pointer; color: var(--t3); font-size: 14px; transition: background 0.2s; -webkit-tap-highlight-color: transparent; }
+.add-event-btn:active { background: var(--glass); }
+
+/* ════════════════════════════
+   TAREFAS SCREEN
+   ════════════════════════════ */
+.task-section { margin: 14px 16px 0; }
+.task-sec-title { font-size: 13px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; color: var(--t3); margin-bottom: 8px; }
+.task-item { display: flex; align-items: center; gap: 12px; border-radius: 16px; background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(20px); padding: 13px 14px; margin-bottom: 8px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); position: relative; overflow: hidden; transition: background 0.15s; }
+.task-item::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.10), transparent); }
+.task-check { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: background 0.2s, border-color 0.2s; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.task-item.done .task-check { background: var(--green); border-color: var(--green); }
+.task-item.done .task-check::after { content: ''; width: 10px; height: 7px; border-left: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(-45deg) translate(1px,-1px); display: block; }
+.task-item.done .task-name { text-decoration: line-through; color: var(--t3); }
+.task-name { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; flex: 1; cursor: pointer; }
+.task-pri { font-size: 11px; color: var(--t3); }
+.task-add { display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 16px; background: rgba(255,255,255,0.4); border: 1px dashed rgba(200,180,220,0.3); padding: 13px 14px; cursor: pointer; color: var(--t3); font-size: 14px; margin-bottom: 8px; transition: background 0.2s; }
+.task-add:active { background: var(--glass); }
+.task-options-btn { width: 28px; height: 28px; border-radius: 50%; background: rgba(200,180,220,0.15); border: 1px solid rgba(200,180,220,0.25); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; font-size: 16px; color: var(--t3); -webkit-tap-highlight-color: transparent; transition: background 0.15s; }
+.task-options-btn:active { background: var(--glass-md); }
+
+/* ════════════════════════════
+   HUMOR TRACKING (on home)
+   ════════════════════════════ */
+.mood-row { display: flex; gap: 8px; padding: 4px 16px 0; overflow-x: auto; scrollbar-width: none; }
+.mood-row::-webkit-scrollbar { display: none; }
+.mood-btn { flex-shrink: 0; width: 54px; border-radius: 16px; background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(20px); padding: 10px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; transition: background 0.2s, transform 0.12s; box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); }
+.mood-btn:active { transform: scale(0.92); }
+.mood-btn.sel { background: var(--glass-hi); border-color: rgba(255,255,255,0.25); }
+.mood-ico { font-size: 22px; }
+.mood-lbl { font-size: 9px; color: var(--t3); font-weight: 500; }
+
+/* ════════════════════════════
+   CLAUDINHA CHAT SCREEN
+   ════════════════════════════ */
+.chat-scroll { flex: 1; overflow-y: auto; scrollbar-width: none; padding: 16px 16px 8px; display: flex; flex-direction: column; gap: 12px; }
+.chat-scroll::-webkit-scrollbar { display: none; }
+.chat-bubble { max-width: 80%; border-radius: 20px; padding: 12px 16px; font-size: 15px; line-height: 1.45; letter-spacing: -0.01em; position: relative; }
+.chat-c { align-self: flex-start; background: var(--glass-md); border: 1px solid var(--border); backdrop-filter: blur(20px); color: var(--t1); border-bottom-left-radius: 6px; }
+.chat-u { align-self: flex-end; background: linear-gradient(135deg, var(--rose), var(--pink)); color: #fff; border-bottom-right-radius: 6px; box-shadow: 0 4px 16px rgba(212,80,122,0.3); }
+.chat-time { font-size: 10px; color: var(--t3); text-align: center; }
+
+.chat-input-area { flex-shrink: 0; padding: 10px 16px env(safe-area-inset-bottom, 10px); display: flex; gap: 10px; align-items: flex-end; background: rgba(255,248,252,0.88); border-top: 1px solid rgba(200,180,220,0.25); backdrop-filter: blur(30px); }
+.chat-input { flex: 1; border-radius: 22px; background: var(--glass-md); border: 1px solid var(--border); padding: 11px 16px; font-size: 15px; color: var(--t1); outline: none; font-family: var(--sf); letter-spacing: -0.01em; resize: none; min-height: 44px; max-height: 120px; line-height: 1.4; }
+.chat-input::placeholder { color: var(--t3); }
+.chat-send { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--rose), var(--pink)); border: none; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; box-shadow: 0 4px 14px rgba(212,80,122,0.4); transition: transform 0.1s; }
+.chat-send:active { transform: scale(0.92); }
+
+/* Chat suggestions */
+.chat-suggs { display: flex; gap: 8px; padding: 0 16px 10px; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; }
+.chat-suggs::-webkit-scrollbar { display: none; }
+.sugg { flex-shrink: 0; border-radius: 20px; background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(20px); padding: 8px 14px; font-size: 13px; color: var(--t2); cursor: pointer; white-space: nowrap; transition: background 0.2s; }
+.sugg:active { background: var(--glass-md); }
+
+/* Chat header orb */
+.chat-hdr { display: flex; align-items: center; gap: 12px; padding: 14px 24px 0; flex-shrink: 0; }
+.chat-orb { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg, var(--rose), var(--pink) 50%, var(--lavender)); display: flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 800; color: #fff; letter-spacing: -0.05em; box-shadow: 0 0 18px rgba(212,80,122,0.4); position: relative; flex-shrink: 0; }
+.chat-orb::after { content: ''; position: absolute; top: 3px; left: 5px; right: 5px; height: 38%; border-radius: 50%; background: linear-gradient(180deg, rgba(255,255,255,0.28) 0%, transparent 100%); }
+.chat-title { font-size: 19px; font-weight: 700; letter-spacing: -0.03em; }
+.chat-online { font-size: 12px; color: var(--green); display: flex; align-items: center; gap: 5px; }
+.chat-online::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 6px var(--green); }
+
+/* ════════════════════════════
+   PERFIL SCREEN
+   ════════════════════════════ */
+.profile-hero { margin: 14px 16px 0; border-radius: 22px; background: linear-gradient(135deg, rgba(212,80,122,0.12), rgba(232,84,122,0.08), rgba(155,142,196,0.10)); border: 1px solid var(--border); backdrop-filter: blur(32px); padding: 20px; position: relative; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,0.7); }
+.profile-hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--shine), transparent); }
+.profile-avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--rose), var(--pink)); display: flex; align-items: center; justify-content: center; font-size: 26px; font-weight: 800; color: #fff; box-shadow: 0 0 24px rgba(212,80,122,0.45); margin-bottom: 12px; }
+.profile-name { font-size: 22px; font-weight: 700; letter-spacing: -0.03em; }
+.profile-handle { font-size: 13px; color: var(--t2); margin-top: 2px; }
+.profile-tags { display: flex; gap: 7px; margin-top: 12px; flex-wrap: wrap; }
+.ptag { border-radius: 12px; background: var(--glass-md); border: 1px solid var(--border); padding: 5px 11px; font-size: 12px; font-weight: 500; color: var(--t2); }
+
+.pref-section { margin: 14px 16px 0; }
+.pref-title { font-size: 11px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--t3); margin-bottom: 8px; }
+.pref-row { display: flex; align-items: center; justify-content: space-between; border-radius: 16px; background: var(--glass); border: 1px solid var(--border); backdrop-filter: blur(20px); padding: 14px 16px; margin-bottom: 8px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); cursor: pointer; position: relative; overflow: hidden; }
+.pref-row::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.10), transparent); }
+.pref-ico { font-size: 18px; margin-right: 12px; }
+.pref-label { font-size: 15px; font-weight: 500; letter-spacing: -0.01em; flex: 1; }
+.pref-arrow { color: var(--t3); }
+
+.toggle-switch { width: 48px; height: 28px; border-radius: 14px; background: rgba(200,180,220,0.2); border: 1px solid var(--border); position: relative; cursor: pointer; transition: background 0.25s; flex-shrink: 0; }
+.toggle-switch.on { background: var(--green); border-color: transparent; }
+.ts-knob { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.3); transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1); }
+.toggle-switch.on .ts-knob { transform: translateX(20px); }
+
+/* ── Page-specific screen backgrounds ── */
+#scr-agenda  .amb::before { background: radial-gradient(ellipse, rgba(91,141,239,0.18) 0%, transparent 70%); }
+#scr-tarefas .amb::before { background: radial-gradient(ellipse, rgba(232,84,122,0.15) 0%, transparent 70%); }
+#scr-chat    .amb::before { background: radial-gradient(ellipse, rgba(212,80,122,0.18) 0%, transparent 70%); }
+#scr-perfil  .amb::before { background: radial-gradient(ellipse, rgba(255,180,160,0.18) 0%, transparent 70%); }
+
+/* ════════════════════════════
+   IDEIAS SCREEN
+   ════════════════════════════ */
+.idea-item { display:flex; align-items:flex-start; gap:12px; border-radius:16px; background:var(--glass); border:1px solid var(--border); backdrop-filter:blur(20px); padding:14px 14px; margin-bottom:8px; box-shadow:inset 0 1px 0 rgba(255,255,255,0.07); position:relative; overflow:hidden; transition:background 0.15s; }
+.idea-item::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.10),transparent); }
+.idea-dot { width:8px; height:8px; border-radius:50%; background:var(--pink); box-shadow:0 0 8px var(--pink); flex-shrink:0; margin-top:6px; }
+.idea-text { font-size:15px; font-weight:500; letter-spacing:-0.01em; flex:1; color:var(--t1); line-height:1.4; cursor:pointer; }
+.idea-cat { font-size:10px; font-weight:600; letter-spacing:0.05em; text-transform:uppercase; color:var(--t3); margin-top:4px; }
+.idea-opts { width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.10); display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; font-size:16px; color:var(--t3); -webkit-tap-highlight-color:transparent; transition:background 0.15s; }
+.idea-opts:active { background:var(--glass-md); }
+
+.idea-cats { display:flex; gap:8px; padding:12px 16px 0; overflow-x:auto; scrollbar-width:none; flex-shrink:0; }
+.idea-cats::-webkit-scrollbar { display:none; }
+.icat-btn { flex-shrink:0; border-radius:20px; background:var(--glass); border:1px solid var(--border); backdrop-filter:blur(20px); padding:7px 14px; font-size:12px; font-weight:600; color:var(--t3); cursor:pointer; letter-spacing:0.03em; transition:background 0.2s, color 0.2s; -webkit-tap-highlight-color:transparent; }
+.icat-btn.on { background:linear-gradient(135deg,rgba(232,84,122,0.18),rgba(212,80,122,0.10)); border-color:rgba(212,80,122,0.35); color:var(--pink); }
+
+/* ════════════════════════════
+   WISHLIST SCREEN
+   ════════════════════════════ */
+.wish-item { display:flex; align-items:center; gap:12px; border-radius:16px; background:var(--glass); border:1px solid var(--border); backdrop-filter:blur(20px); padding:13px 14px; margin-bottom:8px; box-shadow:inset 0 1px 0 rgba(255,255,255,0.07); position:relative; overflow:hidden; transition:background 0.15s; }
+.wish-item::before { content:''; position:absolute; top:0; left:0; right:0; height:1px; background:linear-gradient(90deg,transparent,rgba(255,255,255,0.10),transparent); }
+.wish-ico { width:40px; height:40px; border-radius:12px; background:rgba(255,140,66,0.15); border:1px solid rgba(255,140,66,0.20); display:flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; }
+.wish-body { flex:1; min-width:0; cursor:pointer; }
+.wish-name { font-size:15px; font-weight:500; letter-spacing:-0.01em; color:var(--t1); }
+.wish-price { font-size:12px; color:var(--t3); margin-top:2px; }
+.wish-item.bought .wish-name { text-decoration:line-through; color:var(--t3); }
+.wish-item.bought .wish-ico { opacity:0.45; }
+.wish-check { width:22px; height:22px; border-radius:50%; border:1.5px solid var(--border); flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:background 0.2s, border-color 0.2s; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.wish-item.bought .wish-check { background:var(--orange); border-color:var(--orange); }
+.wish-item.bought .wish-check::after { content:''; width:10px; height:7px; border-left:2px solid #fff; border-bottom:2px solid #fff; transform:rotate(-45deg) translate(1px,-1px); display:block; }
+.wish-opts { width:28px; height:28px; border-radius:50%; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.10); display:flex; align-items:center; justify-content:center; cursor:pointer; flex-shrink:0; font-size:16px; color:var(--t3); -webkit-tap-highlight-color:transparent; transition:background 0.15s; }
+.wish-opts:active { background:var(--glass-md); }
+.wish-total { display:flex; align-items:center; justify-content:space-between; margin:14px 16px 0; border-radius:16px; background:linear-gradient(135deg,rgba(255,140,66,0.10),rgba(255,140,66,0.05)); border:1px solid rgba(255,140,66,0.20); padding:13px 16px; }
+.wish-total-lbl { font-size:12px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:var(--orange); }
+.wish-total-val { font-size:18px; font-weight:700; color:var(--t1); letter-spacing:-0.02em; font-variant-numeric:tabular-nums; }
+
+/* ── Page-specific glow overrides for new screens ── */
+#scr-ideias .amb::before { background:radial-gradient(ellipse,rgba(212,80,122,0.12) 0%,transparent 70%); }
+#scr-wishlist .amb::before { background:radial-gradient(ellipse,rgba(255,140,66,0.15) 0%,transparent 70%); }
+
+/* ════════════════════════════
+   MODAL / BOTTOM SHEET
+   ════════════════════════════ */
+.modal-overlay { position: absolute; inset: 0; z-index: 200; background: rgba(180,140,200,0.45); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: flex-end; opacity: 0; pointer-events: none; transition: opacity 0.22s; }
+.modal-overlay.open { opacity: 1; pointer-events: auto; }
+.modal-sheet { width: 100%; border-radius: 28px 28px 0 0; background: rgba(255,248,252,0.96); border: 1px solid rgba(200,180,220,0.35); border-bottom: none; padding-bottom: 36px; transform: translateY(100%); transition: transform 0.32s cubic-bezier(0.34,1.56,0.64,1); }
+.modal-overlay.open .modal-sheet { transform: translateY(0); }
+.modal-handle { width: 36px; height: 4px; border-radius: 2px; background: rgba(200,180,220,0.4); margin: 10px auto 4px; }
+.modal-title { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; padding: 16px 20px 12px; color: var(--t1); }
+.modal-field { padding: 6px 20px; }
+.modal-label { font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--t3); margin-bottom: 6px; display: block; }
+.modal-input { width: 100%; border-radius: 14px; background: rgba(255,255,255,0.65); border: 1px solid rgba(200,180,220,0.35); padding: 12px 14px; font-size: 16px; color: var(--t1); outline: none; font-family: var(--sf); }
+.modal-input:focus { border-color: rgba(212,80,122,0.5); }
+.modal-actions { display: flex; gap: 10px; padding: 16px 20px 8px; }
+.modal-btn-cancel { flex: 1; padding: 13px; border-radius: 14px; background: rgba(200,180,220,0.15); border: 1px solid rgba(200,180,220,0.3); color: var(--t2); font-size: 15px; font-weight: 500; cursor: pointer; font-family: var(--sf); }
+.modal-btn-save { flex: 2; padding: 13px; border-radius: 14px; background: linear-gradient(135deg, var(--rose), var(--pink)); border: none; color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; font-family: var(--sf); box-shadow: 0 4px 16px rgba(212,80,122,0.35); }
+.modal-btn-delete { display: block; width: calc(100% - 40px); margin: 4px 20px 0; padding: 13px; border-radius: 14px; background: rgba(212,80,122,0.10); border: 1px solid rgba(212,80,122,0.20); color: var(--rose); font-size: 15px; font-weight: 500; cursor: pointer; font-family: var(--sf); text-align: center; }
+
+/* ════════════════════════════
+   AGENTES + VOZ
+   ════════════════════════════ */
+.chat-hdr { justify-content: space-between; }
+.chat-hdr-l { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.chat-orb { transition: background 0.3s, box-shadow 0.3s; }
+.voice-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--glass); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 17px; flex-shrink: 0; transition: background 0.2s; -webkit-tap-highlight-color: transparent; }
+.voice-btn.on { background: rgba(212,80,122,0.14); border-color: rgba(212,80,122,0.35); }
+.agent-strip { display: flex; gap: 8px; padding: 12px 16px 2px; overflow-x: auto; scrollbar-width: none; flex-shrink: 0; }
+.agent-strip::-webkit-scrollbar { display: none; }
+.agent-chip { flex-shrink: 0; display: flex; align-items: center; gap: 6px; border-radius: 20px; background: var(--glass); border: 1px solid var(--border); padding: 7px 13px 7px 9px; font-size: 13px; font-weight: 600; color: var(--t2); cursor: pointer; user-select: none; transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.1s; -webkit-tap-highlight-color: transparent; }
+.agent-chip:active { transform: scale(0.95); }
+.agent-chip .a-emo { font-size: 15px; }
+.agent-chip.on { color: #fff; border-color: transparent; box-shadow: 0 3px 12px rgba(180,100,140,0.28); }
+.chat-mic { width: 44px; height: 44px; border-radius: 50%; background: var(--glass-md); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: background 0.2s, transform 0.1s; -webkit-tap-highlight-color: transparent; }
+.chat-mic:active { transform: scale(0.92); }
+.chat-mic.rec { background: var(--rose); border-color: transparent; animation: micPulse 1.2s ease-in-out infinite; }
+.chat-mic.rec svg { stroke: #fff; }
+@keyframes micPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(212,80,122,0.45); } 50% { box-shadow: 0 0 0 9px rgba(212,80,122,0); } }
+.chat-typing { align-self: flex-start; display: flex; gap: 4px; padding: 14px 16px; border-radius: 20px; border-bottom-left-radius: 6px; background: var(--glass-md); border: 1px solid var(--border); }
+.chat-typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--t3); animation: tdot 1s infinite; }
+.chat-typing span:nth-child(2) { animation-delay: .15s; } .chat-typing span:nth-child(3) { animation-delay: .3s; }
+@keyframes tdot { 0%,60%,100% { opacity: .3; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
+.toast { position: absolute; left: 50%; bottom: 110px; transform: translateX(-50%) translateY(10px); background: rgba(26,16,37,0.88); color: #fff; font-size: 13px; padding: 10px 16px; border-radius: 14px; z-index: 300; opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; max-width: 86%; text-align: center; }
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── No celular instalado: some a barra de status falsa ── */
+@media (display-mode: standalone) {
+  .sbar { display: none; }
+  .phone { height: 100%; border-radius: 0; box-shadow: none; }
+}
+</style>
+
+<!-- ╔══════════════════════════════════════════╗
+     ║           PHONE SHELL                    ║
+     ╚══════════════════════════════════════════╝ -->
+<div class="phone">
+
+  <!-- ══════════════════════
+       SCREEN: HOME
+  ══════════════════════ -->
+  <div class="screen active" id="scr-home">
+    <div class="amb"><div class="amb-o"></div></div>
+
+    <div class="sbar">
+      <span>09:41</span>
+      <div class="sbar-icons">
+        <svg width="17" height="12" viewBox="0 0 17 12" fill="rgba(26,16,37,0.70)"><rect x="0" y="3" width="3" height="9" rx="1" opacity=".4"/><rect x="4.5" y="2" width="3" height="10" rx="1" opacity=".65"/><rect x="9" y="0" width="3" height="12" rx="1" opacity=".85"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="rgba(26,16,37,0.70)"><path d="M8 2.5a7 7 0 0 1 6.5 4.5H1.5A7 7 0 0 1 8 2.5z" opacity=".45"/><path d="M8 5a4.5 4.5 0 0 1 4 2.5H4A4.5 4.5 0 0 1 8 5z" opacity=".7"/><circle cx="8" cy="9.5" r="2"/></svg>
+        <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="22" height="12" rx="3.5" stroke="rgba(26,16,37,0.3)"/><rect x="2" y="2" width="17" height="9" rx="2.5" fill="rgba(26,16,37,0.70)"/><path d="M24 4.5v4a2 2 0 0 0 0-4z" fill="rgba(26,16,37,0.3)"/></svg>
+      </div>
+    </div>
+
+    <div class="hdr">
+      <div class="logo-area">
+        <div class="logo-mark"><span class="logo-c">C</span></div>
+        <span class="logo-name">Claudinha</span>
+      </div>
+      <div class="hdr-btn">
+        <svg width="14" height="16" viewBox="0 0 14 16" fill="none" stroke="rgba(26,16,37,0.55)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 14.5a1.5 1.5 0 0 0 3 0M7 1v1M7 2a5 5 0 0 1 5 5v3l1 1.5H1L2 10V7a5 5 0 0 1 5-5z"/></svg>
+      </div>
+    </div>
+
+    <div class="toggle-wrap">
+      <div class="toggle" id="home-toggle">
+        <div class="tgl-pill"></div>
+        <div class="tgl-btn on" onclick="setMode('pessoal')">Pessoal</div>
+        <div class="tgl-btn" onclick="setMode('eleven')">Eleven</div>
+      </div>
+    </div>
+
+    <div class="scroll">
+      <div class="card">
+        <div class="card-inner">
+          <div class="eyebrow">Seu dia</div>
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+              <div class="greet" id="greet">Bom dia, Laura 👋</div>
+              <div class="date-sub" id="date-sub"></div>
+            </div>
+            <div style="text-align:right;margin-top:2px;">
+              <div class="wtemp" id="wtemp" onclick="loadWeather(true)" style="cursor:pointer;">--°</div>
+              <div class="wcity" id="wcity">buscando…</div>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat"><div class="stat-v">4</div><div class="stat-l">tarefas</div></div>
+            <div class="stat"><div class="stat-v g">Sim</div><div class="stat-l">treinou</div></div>
+            <div class="stat"><div class="stat-v" style="font-size:15px;letter-spacing:-0.03em;">21:30</div><div class="stat-l">próx. evento</div></div>
+          </div>
+          <div class="card-link" onclick="nav('agenda')">
+            <span>Ver agenda completa</span>
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h8M7 3l4 4-4 4"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-inner">
+          <div class="eyebrow orange">Metas da semana</div>
+          <div class="goal-row">
+            <div class="g-dot" style="background:var(--green);margin-top:5px;"></div>
+            <div class="g-body">
+              <div class="g-head"><span class="g-name">Treinos de vôlei</span><span class="g-pct">3/4</span></div>
+              <div class="g-bar-wrap"><div class="g-bar" style="width:75%;background:linear-gradient(90deg,var(--green),#22d3a0);"></div></div>
+            </div>
+          </div>
+          <div class="goal-row">
+            <div class="g-dot" style="background:var(--pink);margin-top:5px;"></div>
+            <div class="g-body">
+              <div class="g-head"><span class="g-name">Posts no Instagram</span><span class="g-pct">1/3</span></div>
+              <div class="g-bar-wrap"><div class="g-bar" style="width:33%;background:linear-gradient(90deg,var(--pink),var(--rose));"></div></div>
+            </div>
+          </div>
+          <div class="goal-row">
+            <div class="g-dot" style="background:var(--blue);margin-top:5px;"></div>
+            <div class="g-body">
+              <div class="g-head"><span class="g-name">Tarefas Eleven</span><span class="g-pct">2/5</span></div>
+              <div class="g-bar-wrap"><div class="g-bar" style="width:40%;background:linear-gradient(90deg,var(--blue),#60a5fa);"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="v-glow"></div>
+        <div class="v-heart" id="v-heart" onclick="heartVerse()">♡</div>
+        <div class="card-inner" style="padding-right:50px;">
+          <div class="eyebrow" style="color:var(--rose);">
+            <span style="background:var(--rose);box-shadow:0 0 8px var(--rose);width:5px;height:5px;border-radius:50%;display:inline-block;flex-shrink:0;"></span>
+            Versículo do dia
+          </div>
+          <div class="verse-text">"Tudo posso naquele que me fortalece."</div>
+          <div class="verse-ref">Filipenses 4:13</div>
+        </div>
+      </div>
+
+      <div class="sec-hdr"><span class="sec-title">Como estou me sentindo?</span></div>
+      <div class="mood-row" id="mood-row">
+        <div class="mood-btn" onclick="pickMood(this)"><div class="mood-ico">🤩</div><div class="mood-lbl">Incrível</div></div>
+        <div class="mood-btn" onclick="pickMood(this)"><div class="mood-ico">😊</div><div class="mood-lbl">Bem</div></div>
+        <div class="mood-btn sel" onclick="pickMood(this)"><div class="mood-ico">😐</div><div class="mood-lbl">Neutro</div></div>
+        <div class="mood-btn" onclick="pickMood(this)"><div class="mood-ico">😔</div><div class="mood-lbl">Cansada</div></div>
+        <div class="mood-btn" onclick="pickMood(this)"><div class="mood-ico">😤</div><div class="mood-lbl">Frustrada</div></div>
+      </div>
+
+      <div class="c-card" onclick="nav('chat')">
+        <div style="position:relative;">
+          <div class="orb-ring"></div>
+          <div class="c-orb">C</div>
+        </div>
+        <div style="flex:1;">
+          <div class="c-label">Claudinha</div>
+          <div class="c-prompt">Como posso te ajudar hoje?</div>
+        </div>
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+      </div>
+
+      <div class="sec-hdr"><span class="sec-title">Acesso rápido</span><span class="sec-link">Organizar</span></div>
+      <div class="q-grid">
+        <div class="q-btn" onclick="nav('agenda')"><div class="q-ico qi-a">📅</div><span class="q-lbl">Agenda</span></div>
+        <div class="q-btn" onclick="nav('tarefas')"><div class="q-ico qi-t">✅</div><span class="q-lbl">Tarefas</span></div>
+        <div class="q-btn" onclick="nav('ideias')"><div class="q-ico" style="background:rgba(212,80,122,0.12);">💡</div><span class="q-lbl">Ideias</span></div>
+        <div class="q-btn" onclick="nav('wishlist')"><div class="q-ico" style="background:rgba(255,140,66,0.18);">🛍️</div><span class="q-lbl">Wishlist</span></div>
+        <div class="q-btn"><div class="q-ico qi-tr">🏐</div><span class="q-lbl">Treino</span></div>
+        <div class="q-btn"><div class="q-ico qi-f">💰</div><span class="q-lbl">Finanças</span></div>
+      </div>
+
+      <div class="sec-hdr"><span class="sec-title">Próximos eventos</span><span class="sec-link" onclick="nav('agenda')">Ver agenda</span></div>
+      <div class="ev-strip">
+        <div class="ev-chip r"><div class="ev-time">Hoje · 21:30</div><div class="ev-name">Leitura e oração</div><div class="ev-sub">Pessoal</div></div>
+        <div class="ev-chip r"><div class="ev-time">Seg · 09:00</div><div class="ev-name">Treino técnico</div><div class="ev-sub">Vôlei</div></div>
+        <div class="ev-chip o"><div class="ev-time">Seg · 14:30</div><div class="ev-name">Reunião Eleven</div><div class="ev-sub">eleven</div></div>
+        <div class="ev-chip g"><div class="ev-time">Ter · 19:00</div><div class="ev-name">Gravação de conteúdo</div><div class="ev-sub">Instagram</div></div>
+      </div>
+      <div style="height:16px;"></div>
+    </div>
+
+    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab active" onclick="nav('home')">🏠</div><div class="pill-tab" onclick="nav('agenda')">📅</div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab" onclick="nav('tarefas')">✅</div><div class="pill-tab" onclick="nav('perfil')">👤</div></div></nav>
+  </div>
+
+  <!-- ══════════════════════
+       SCREEN: AGENDA
+  ══════════════════════ -->
+  <div class="screen" id="scr-agenda">
+    <div class="amb"><div class="amb-o"></div></div>
+    <div class="sbar"><span>09:41</span><div class="sbar-icons"><svg width="17" height="12" viewBox="0 0 17 12" fill="rgba(26,16,37,0.70)"><rect x="0" y="3" width="3" height="9" rx="1" opacity=".4"/><rect x="4.5" y="2" width="3" height="10" rx="1" opacity=".65"/><rect x="9" y="0" width="3" height="12" rx="1" opacity=".85"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg></div></div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 16px 0;flex-shrink:0;">
+      <div class="back-btn" onclick="nav('home')"><span class="back-arrow">‹</span> Home</div>
+      <div class="page-title" style="padding:10px 8px 0;font-size:26px;">Agenda</div>
+    </div>
+
+    <!-- Week strip using CSS classes -->
+    <div class="week-strip" id="week-strip">
+      <div class="week-day sel" onclick="selDay(this,'seg')"><div class="wd-name">SEG</div><div class="wd-num">21</div></div>
+      <div class="week-day" onclick="selDay(this,'ter')"><div class="wd-name">TER</div><div class="wd-num">22</div></div>
+      <div class="week-day" onclick="selDay(this,'qua')"><div class="wd-name">QUA</div><div class="wd-num">23</div></div>
+      <div class="week-day" onclick="selDay(this,'qui')"><div class="wd-name">QUI</div><div class="wd-num">24</div></div>
+      <div class="week-day" onclick="selDay(this,'sex')"><div class="wd-name">SEX</div><div class="wd-num">25</div></div>
+      <div class="week-day" onclick="selDay(this,'sab')"><div class="wd-name">SAB</div><div class="wd-num">26</div></div>
+      <div class="week-day" onclick="selDay(this,'dom')"><div class="wd-name">DOM</div><div class="wd-num">27</div></div>
+    </div>
+
+    <div class="scroll" style="padding-top:4px;">
+      <div class="agenda-day">
+        <div class="agenda-day-hdr">
+          <div class="agenda-dot" style="background:var(--pink);"></div>
+          <span class="agenda-day-label" id="agenda-day-label">Segunda</span>
+          <span class="agenda-day-date" id="agenda-day-date">· 21 set</span>
+        </div>
+        <div id="agenda-timeline"></div>
+      </div>
+      <div class="add-event-btn" onclick="addEvent()">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg>
+        Novo evento
+      </div>
+      <div style="height:16px;"></div>
+    </div>
+
+    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab" onclick="nav('home')">🏠</div><div class="pill-tab active" onclick="nav('agenda')">📅</div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab" onclick="nav('tarefas')">✅</div><div class="pill-tab" onclick="nav('perfil')">👤</div></div></nav>
+  </div>
+
+  <!-- ══════════════════════
+       SCREEN: CHAT
+  ══════════════════════ -->
+  <div class="screen" id="scr-chat">
+    <div class="amb"></div>
+    <div class="sbar"><span>09:41</span><div class="sbar-icons"><svg width="17" height="12" viewBox="0 0 17 12" fill="rgba(26,16,37,0.70)"><rect x="0" y="3" width="3" height="9" rx="1" opacity=".4"/><rect x="4.5" y="2" width="3" height="10" rx="1" opacity=".65"/><rect x="9" y="0" width="3" height="12" rx="1" opacity=".85"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg></div></div>
+
+    <div class="back-btn" onclick="nav('home')"><span class="back-arrow">‹</span> Home</div>
+
+    <div class="chat-hdr">
+      <div class="chat-hdr-l">
+        <div class="chat-orb" id="chat-orb">C</div>
+        <div>
+          <div class="chat-title" id="chat-title">Claudinha</div>
+          <div class="chat-online" id="chat-online">Online agora</div>
+        </div>
+      </div>
+      <div class="voice-btn" id="voice-btn" onclick="toggleVoice()" title="Ler respostas em voz alta">🔈</div>
+    </div>
+
+    <div class="agent-strip" id="agent-strip"></div>
+
+    <div class="chat-scroll" id="chat-scroll"></div>
+
+    <div class="chat-suggs" id="chat-suggs"></div>
+
+    <div class="chat-input-area">
+      <textarea class="chat-input" id="chat-input" placeholder="Fala comigo…" rows="1" onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <button class="chat-mic" id="chat-mic" onclick="toggleMic()" title="Falar">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="var(--rose)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="1.5" width="6" height="10" rx="3"/><path d="M3 8.5a6 6 0 0 0 12 0M9 14.5v2.5"/></svg>
+      </button>
+      <button class="chat-send" onclick="sendMsg()">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9H2M9 2l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══════════════════════
+       SCREEN: TAREFAS
+  ══════════════════════ -->
+  <div class="screen" id="scr-tarefas">
+    <div class="amb"><div class="amb-o"></div></div>
+    <div class="sbar"><span>09:41</span><div class="sbar-icons"><svg width="17" height="12" viewBox="0 0 17 12" fill="rgba(26,16,37,0.70)"><rect x="0" y="3" width="3" height="9" rx="1" opacity=".4"/><rect x="4.5" y="2" width="3" height="10" rx="1" opacity=".65"/><rect x="9" y="0" width="3" height="12" rx="1" opacity=".85"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg></div></div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 16px 0;flex-shrink:0;">
+      <div class="back-btn" onclick="nav('home')"><span class="back-arrow">‹</span> Home</div>
+      <div class="page-title" style="padding:10px 8px 0;font-size:26px;">Tarefas</div>
+    </div>
+
+    <div class="toggle-wrap">
+      <div class="toggle" id="task-toggle">
+        <div class="tgl-pill"></div>
+        <div class="tgl-btn on" onclick="setTaskMode('pessoal')">Pessoal</div>
+        <div class="tgl-btn" onclick="setTaskMode('eleven')">Eleven</div>
+      </div>
+    </div>
+
+    <div class="scroll">
+      <div id="tasks-pessoal">
+        <div class="task-section">
+          <div class="pref-title">Hoje</div>
+          <div class="task-item done">
+            <div class="task-check" onclick="toggleTask(this.parentElement)"></div>
+            <span class="task-name" onclick="editTask(this.parentElement)">Treino físico na academia</span>
+            <span class="task-pri">🏋️</span>
+            <div class="task-options-btn" onclick="showTaskOptions(this.parentElement,event)">···</div>
+          </div>
+          <div class="task-item">
+            <div class="task-check" onclick="toggleTask(this.parentElement)"></div>
+            <span class="task-name" onclick="editTask(this.parentElement)">Gravar reels para o Instagram</span>
+            <span class="task-pri">📱</span>
+            <div class="task-options-btn" onclick="showTaskOptions(this.parentElement,event)">···</div>
+          </div>
+          <div class="task-item">
+            <div class="task-check" onclick="toggleTask(this.parentElement)"></div>
+            <span class="task-name" onclick="editTask(this.parentElement)">Meal prep da semana</span>
+            <span class="task-pri">🥗</span>
+            <div class="task-options-btn" onclick="showTaskOptions(this.parentElement,event)">···</div>
+          </div>
+          <div class="task-item">
+            <div class="task-check" onclick="toggleTask(this.parentElement)"></div>
+            <span class="task-name" onclick="editTask(this.parentElement)">Ler 30 minutos antes de dormir</span>
+            <span class="task-pri">📖</span>
+            <div class="task-options-btn" onclick="showTaskOptions(this.parentElement,event)">···</div>
+          </div>
+          <div class="task-add" onclick="addTask('pessoal','hoje',this)">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg>
+            Adicionar tarefa
+          </div>
+        </div>
+        <div class="task-section">
+          <div class="pref-title">Esta semana</div>
+          <div class="task-item done">
+            <div class="task-check" onclick="toggleTask(this.parentElement)"></div>
+            <span class="task-name" onclick="editTask(this.parentElement)">Roteiro do conteúdo semanal</span>
+            <span class="task-pri">✍️</span>
+            <div class="task-options-btn" onclick="showTaskOptions(this.parentElement,event)">···</div>
+          </div>
+          <div class="task-item">
+            <div class="task-check" onclick="toggleTask(this.parentElement)"></div>
+            <span class="task-name" onclick="editTask(this.parentElement)">Consulta com nutricionista</span>
+            <span class="task-pri">🥦</span>
+            <div class="task-options-btn" onclick="showTaskOptions(this.parentElement,event)">···</div>
+          </div>
+          <div class="task-item">
+            <div class="task-check" onclick="toggleTask(this.parentElement)"></div>
+            <span class="task-name" onclick="editTask(this.parentElement)">Ligar para família nos EUA</span>
+            <span class="task-pri">📞</span>
+            <div class="task-options-btn" onclick="showTaskOptions(this.parentElement,event)">···</div>
+          </div>
+          <div class="task-add" onclick="addTask('pessoal','semana',this)">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg>
+            Adicionar tarefa
+          </div>
+        </div>
+      </div>
+
+      <div id="tasks-eleven" style="display:none;">
+        <div class="task-section">
+          <div class="pref-title">Lançamento Eleven</div>
+          <div class="task-item done">
+            <div class="task-check" onclick="toggleTask(this.parentElement)"></div>
+            <span class="task-name" onclick="editTask(this.parentElement)">Definir proposta de valor</span>
+            <span class="task-pri">🎯</span>
+            <div class="task-options-btn" onclick="showTaskOptions(this.parentElement,event)">···</div>
+          </div>
+          <div class="task-item done">
+            <div class="task-check" onclick="toggleTask(this.parentElement)"></div>
+            <span class="task-name" onclick="editTask(this.parentElement)">Criar identidade visual (logo)</span>
+            <span class="task-pri">🎨</span>
+            <div class="task-options-btn" onclick="showTaskOptions(this.parentElement,event)">···</div>
+          </div>
+          <div class="task-item">
+            <div class="task-check" onclick="toggleTask(this.parentElement)"></div>
+            <span class="task-name" onclick="editTask(this.parentElement)">Montar landing page da Eleven</span>
+            <span class="task-pri">🌐</span>
+            <div class="task-options-btn" onclick="showTaskOptions(this.parentElement,event)">···</div>
+          </div>
+          <div class="task-item">
+            <div class="task-check" onclick="toggleTask(this.parentElement)"></div>
+            <span class="task-name" onclick="editTask(this.parentElement)">Redigir proposta para 3 clientes</span>
+            <span class="task-pri">📄</span>
+            <div class="task-options-btn" onclick="showTaskOptions(this.parentElement,event)">···</div>
+          </div>
+          <div class="task-item">
+            <div class="task-check" onclick="toggleTask(this.parentElement)"></div>
+            <span class="task-name" onclick="editTask(this.parentElement)">Pesquisar regulamentações Alemanha</span>
+            <span class="task-pri">🇩🇪</span>
+            <div class="task-options-btn" onclick="showTaskOptions(this.parentElement,event)">···</div>
+          </div>
+          <div class="task-add" onclick="addTask('eleven','launch',this)">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg>
+            Adicionar tarefa
+          </div>
+        </div>
+        <div class="task-section">
+          <div class="pref-title">Conteúdo Eleven</div>
+          <div class="task-item">
+            <div class="task-check" onclick="toggleTask(this.parentElement)"></div>
+            <span class="task-name" onclick="editTask(this.parentElement)">Post: "O que é intercâmbio esportivo?"</span>
+            <span class="task-pri">✍️</span>
+            <div class="task-options-btn" onclick="showTaskOptions(this.parentElement,event)">···</div>
+          </div>
+          <div class="task-item">
+            <div class="task-check" onclick="toggleTask(this.parentElement)"></div>
+            <span class="task-name" onclick="editTask(this.parentElement)">Reel: bastidores da minha rotina na Alemanha</span>
+            <span class="task-pri">🎬</span>
+            <div class="task-options-btn" onclick="showTaskOptions(this.parentElement,event)">···</div>
+          </div>
+          <div class="task-add" onclick="addTask('eleven','conteudo',this)">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg>
+            Adicionar tarefa
+          </div>
+        </div>
+      </div>
+      <div style="height:16px;"></div>
+    </div>
+
+    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab" onclick="nav('home')">🏠</div><div class="pill-tab" onclick="nav('agenda')">📅</div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab active" onclick="nav('tarefas')">✅</div><div class="pill-tab" onclick="nav('perfil')">👤</div></div></nav>
+  </div>
+
+  <!-- ══════════════════════
+       SCREEN: PERFIL
+  ══════════════════════ -->
+  <div class="screen" id="scr-perfil">
+    <div class="amb"><div class="amb-o"></div></div>
+    <div class="sbar"><span>09:41</span><div class="sbar-icons"><svg width="17" height="12" viewBox="0 0 17 12" fill="rgba(26,16,37,0.70)"><rect x="0" y="3" width="3" height="9" rx="1" opacity=".4"/><rect x="4.5" y="2" width="3" height="10" rx="1" opacity=".65"/><rect x="9" y="0" width="3" height="12" rx="1" opacity=".85"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg></div></div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 16px 0;flex-shrink:0;">
+      <div class="back-btn" onclick="nav('home')"><span class="back-arrow">‹</span> Home</div>
+      <div class="page-title" style="padding:10px 8px 0;font-size:26px;">Perfil</div>
+    </div>
+
+    <div class="scroll">
+      <div class="profile-hero">
+        <div class="profile-avatar">L</div>
+        <div class="profile-name">Laura Sertic</div>
+        <div class="profile-handle">@laurasertic · Vilsbiburg, Bavária 🇩🇪</div>
+        <div class="profile-tags">
+          <div class="ptag">🏐 Vôlei</div>
+          <div class="ptag">📱 Influencer</div>
+          <div class="ptag">✈️ eleven</div>
+          <div class="ptag">🇩🇪 Alemanha</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:12px;">
+        <div class="card-inner">
+          <div class="eyebrow orange">Metas do mês</div>
+          <div class="goal-row">
+            <div class="g-dot" style="background:var(--blue);"></div>
+            <div class="g-body">
+              <div class="g-head"><span class="g-name">Lançar Eleven oficialmente</span><span class="g-pct">40%</span></div>
+              <div class="g-bar-wrap"><div class="g-bar" style="width:40%;background:linear-gradient(90deg,var(--blue),#60a5fa);"></div></div>
+            </div>
+          </div>
+          <div class="goal-row">
+            <div class="g-dot" style="background:var(--pink);"></div>
+            <div class="g-body">
+              <div class="g-head"><span class="g-name">Crescer 1k no Instagram</span><span class="g-pct">60%</span></div>
+              <div class="g-bar-wrap"><div class="g-bar" style="width:60%;background:linear-gradient(90deg,var(--pink),var(--rose));"></div></div>
+            </div>
+          </div>
+          <div class="goal-row">
+            <div class="g-dot" style="background:var(--green);"></div>
+            <div class="g-body">
+              <div class="g-head"><span class="g-name">Manter 4 treinos por semana</span><span class="g-pct">75%</span></div>
+              <div class="g-bar-wrap"><div class="g-bar" style="width:75%;background:linear-gradient(90deg,var(--green),#22d3a0);"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pref-section">
+        <div class="pref-title">Notificações</div>
+        <div class="pref-row">
+          <span class="pref-ico">⏰</span>
+          <span class="pref-label">Lembretes de treino</span>
+          <div class="toggle-switch on" onclick="this.classList.toggle('on')"><div class="ts-knob"></div></div>
+        </div>
+        <div class="pref-row">
+          <span class="pref-ico">🎯</span>
+          <span class="pref-label">Check-in de metas</span>
+          <div class="toggle-switch on" onclick="this.classList.toggle('on')"><div class="ts-knob"></div></div>
+        </div>
+        <div class="pref-row">
+          <span class="pref-ico">🌙</span>
+          <span class="pref-label">Rotina noturna (21:00)</span>
+          <div class="toggle-switch on" onclick="this.classList.toggle('on')"><div class="ts-knob"></div></div>
+        </div>
+        <div class="pref-row">
+          <span class="pref-ico">📱</span>
+          <span class="pref-label">Lembrete de postagem</span>
+          <div class="toggle-switch" onclick="this.classList.toggle('on')"><div class="ts-knob"></div></div>
+        </div>
+      </div>
+
+      <div class="pref-section">
+        <div class="pref-title">Configurações</div>
+        <div class="pref-row">
+          <span class="pref-ico">🔗</span>
+          <span class="pref-label">Conectar Google Calendar</span>
+          <span class="pref-arrow">›</span>
+        </div>
+        <div class="pref-row">
+          <span class="pref-ico">📧</span>
+          <span class="pref-label">Conectar Gmail</span>
+          <span class="pref-arrow">›</span>
+        </div>
+        <div class="pref-row">
+          <span class="pref-ico">🏅</span>
+          <span class="pref-label">Sistema de recompensas</span>
+          <span class="pref-arrow">›</span>
+        </div>
+        <div class="pref-row">
+          <span class="pref-ico">🎨</span>
+          <span class="pref-label">Aparência do app</span>
+          <span class="pref-arrow">›</span>
+        </div>
+      </div>
+      <div style="height:16px;"></div>
+    </div>
+
+    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab" onclick="nav('home')">🏠</div><div class="pill-tab" onclick="nav('agenda')">📅</div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab" onclick="nav('tarefas')">✅</div><div class="pill-tab active" onclick="nav('perfil')">👤</div></div></nav>
+  </div>
+
+  <!-- ══════════════════════
+       SCREEN: IDEIAS
+  ══════════════════════ -->
+  <div class="screen" id="scr-ideias">
+    <div class="amb"><div class="amb-o"></div></div>
+    <div class="sbar"><span>09:41</span><div class="sbar-icons"><svg width="17" height="12" viewBox="0 0 17 12" fill="rgba(26,16,37,0.70)"><rect x="0" y="3" width="3" height="9" rx="1" opacity=".4"/><rect x="4.5" y="2" width="3" height="10" rx="1" opacity=".65"/><rect x="9" y="0" width="3" height="12" rx="1" opacity=".85"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg></div></div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 16px 0;flex-shrink:0;">
+      <div class="back-btn" onclick="nav('home')"><span class="back-arrow">‹</span> Home</div>
+      <div class="page-title" style="padding:10px 8px 0;font-size:26px;">Ideias 💡</div>
+    </div>
+
+    <!-- Category filter -->
+    <div class="idea-cats" id="idea-cats">
+      <div class="icat-btn on" onclick="filterIdeas(this,'Todas')">Todas</div>
+      <div class="icat-btn" onclick="filterIdeas(this,'Conteúdo')">Conteúdo</div>
+      <div class="icat-btn" onclick="filterIdeas(this,'Eleven')">Eleven</div>
+      <div class="icat-btn" onclick="filterIdeas(this,'Vôlei')">Vôlei</div>
+      <div class="icat-btn" onclick="filterIdeas(this,'Pessoal')">Pessoal</div>
+    </div>
+
+    <div class="scroll" style="padding-top:8px;">
+      <div style="padding:0 16px;" id="ideas-list">
+        <!-- rendered by JS -->
+      </div>
+      <div class="task-add" style="margin:0 16px 8px;" onclick="addIdea()">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg>
+        Nova ideia
+      </div>
+      <div style="padding:12px 16px 0;flex-shrink:0;">
+        <div style="border-radius:16px;background:rgba(212,80,122,0.06);border:1px solid rgba(212,80,122,0.15);padding:14px 16px;">
+          <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--pink);margin-bottom:6px;">💡 iPhone Shortcut</div>
+          <div style="font-size:13px;color:var(--t2);line-height:1.5;">Crie um Shortcut no iPhone que ao disparar, copie a ideia e abra este app — você coloca no campo de nova ideia. Por agora, basta anotar aqui direto!</div>
+        </div>
+      </div>
+      <div style="height:16px;"></div>
+    </div>
+
+    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab" onclick="nav('home')">🏠</div><div class="pill-tab" onclick="nav('agenda')">📅</div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab" onclick="nav('tarefas')">✅</div><div class="pill-tab" onclick="nav('perfil')">👤</div></div></nav>
+  </div>
+
+  <!-- ══════════════════════
+       SCREEN: WISHLIST
+  ══════════════════════ -->
+  <div class="screen" id="scr-wishlist">
+    <div class="amb"><div class="amb-o"></div></div>
+    <div class="sbar"><span>09:41</span><div class="sbar-icons"><svg width="17" height="12" viewBox="0 0 17 12" fill="rgba(26,16,37,0.70)"><rect x="0" y="3" width="3" height="9" rx="1" opacity=".4"/><rect x="4.5" y="2" width="3" height="10" rx="1" opacity=".65"/><rect x="9" y="0" width="3" height="12" rx="1" opacity=".85"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg></div></div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 16px 0;flex-shrink:0;">
+      <div class="back-btn" onclick="nav('home')"><span class="back-arrow">‹</span> Home</div>
+      <div class="page-title" style="padding:10px 8px 0;font-size:26px;">Wishlist 🛍️</div>
+    </div>
+
+    <div class="scroll" style="padding-top:4px;">
+      <div id="wishlist-total" class="wish-total">
+        <span class="wish-total-lbl">Total desejado</span>
+        <span class="wish-total-val" id="wish-total-val">€0</span>
+      </div>
+      <div style="padding:8px 16px 0;" id="wishlist-list">
+        <!-- rendered by JS -->
+      </div>
+      <div class="task-add" style="margin:0 16px 8px;" onclick="addWish()">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M7 1v12M1 7h12"/></svg>
+        Adicionar item
+      </div>
+      <div style="height:16px;"></div>
+    </div>
+
+    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab" onclick="nav('home')">🏠</div><div class="pill-tab" onclick="nav('agenda')">📅</div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab" onclick="nav('tarefas')">✅</div><div class="pill-tab" onclick="nav('perfil')">👤</div></div></nav>
+  </div>
+
+  <!-- ══════════════════════
+       MODAL (shared, inside phone)
+  ══════════════════════ -->
+  <div class="modal-overlay" id="modal" onclick="closeModal(event)">
+    <div class="modal-sheet">
+      <div class="modal-handle"></div>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div><!-- /phone -->
+
+<script>
+/* ══════════════════════════════════════
+   NAVIGATION — fixed: class-only, no inline style bugs
+══════════════════════════════════════ */
+const screens = { home:'scr-home', agenda:'scr-agenda', chat:'scr-chat', tarefas:'scr-tarefas', perfil:'scr-perfil', ideias:'scr-ideias', wishlist:'scr-wishlist' };
+function nav(id) {
+  Object.values(screens).forEach(s => {
+    const el = document.getElementById(s);
+    if (el) el.classList.remove('active');
+  });
+  const target = document.getElementById(screens[id]);
+  if (target) target.classList.add('active');
+  if (id === 'ideias')   renderIdeas();
+  if (id === 'wishlist') renderWish();
+}
+
+/* ══════════════════════════════════════
+   TOGGLES
+══════════════════════════════════════ */
+function setMode(m) {
+  const t = document.getElementById('home-toggle');
+  const btns = t.querySelectorAll('.tgl-btn');
+  if (m === 'eleven') { t.classList.add('eleven'); btns[0].classList.remove('on'); btns[1].classList.add('on'); }
+  else { t.classList.remove('eleven'); btns[0].classList.add('on'); btns[1].classList.remove('on'); }
+}
+function setTaskMode(m) {
+  const t = document.getElementById('task-toggle');
+  const btns = t.querySelectorAll('.tgl-btn');
+  const p = document.getElementById('tasks-pessoal');
+  const e = document.getElementById('tasks-eleven');
+  if (m === 'eleven') { t.classList.add('eleven'); btns[0].classList.remove('on'); btns[1].classList.add('on'); p.style.display='none'; e.style.display='block'; }
+  else { t.classList.remove('eleven'); btns[0].classList.add('on'); btns[1].classList.remove('on'); p.style.display='block'; e.style.display='none'; }
+}
+
+/* ══════════════════════════════════════
+   AGENDA — per-day data + CSS class selector
+══════════════════════════════════════ */
+const agendaData = {
+  seg: [
+    { time:'07:00', title:'Treino físico / academia', sub:'1h30 · Preparação física', color:'red', tag:'Vôlei', tagClass:'tag-v' },
+    { time:'09:00', title:'Treino técnico', sub:'2h · Quadra coberta', color:'red', tag:'Vôlei', tagClass:'tag-v' },
+    { time:'12:00', title:'Meal prep semanal', sub:'1h · Cozinha', color:'orange', tag:'Pessoal', tagClass:'tag-p' },
+    { time:'14:30', title:'Reunião Eleven', sub:'1h · Planejamento de lançamento', color:'red', tag:'Eleven', tagClass:'tag-e' },
+    { time:'19:00', title:'Criação de conteúdo', sub:'1h30 · Roteiro + gravação', color:'pink', tag:'Instagram', tagClass:'tag-p' },
+    { time:'21:30', title:'Leitura e oração', sub:'30min · Rotina noturna', color:'green', tag:'Pessoal', tagClass:'tag-p' },
+  ],
+  ter: [
+    { time:'08:00', title:'Treino físico', sub:'1h · Academia', color:'red', tag:'Vôlei', tagClass:'tag-v' },
+    { time:'10:00', title:'Calls Eleven', sub:'1h30 · Reunião com parceiros', color:'blue', tag:'Eleven', tagClass:'tag-e' },
+    { time:'14:00', title:'Edição de conteúdo', sub:'2h · Reels + legendas', color:'pink', tag:'Instagram', tagClass:'tag-p' },
+    { time:'20:00', title:'Estudo de marketing', sub:'1h · Curso online', color:'orange', tag:'Pessoal', tagClass:'tag-p' },
+  ],
+  qua: [
+    { time:'07:00', title:'Treino técnico', sub:'2h · Quadra coberta', color:'red', tag:'Vôlei', tagClass:'tag-v' },
+    { time:'11:00', title:'Nutricionista', sub:'1h · Consulta', color:'green', tag:'Saúde', tagClass:'tag-p' },
+    { time:'15:00', title:'Conteúdo Eleven', sub:'2h · Post + stories', color:'red', tag:'Eleven', tagClass:'tag-e' },
+    { time:'21:00', title:'Leitura', sub:'30min · Rotina noturna', color:'pink', tag:'Pessoal', tagClass:'tag-p' },
+  ],
+  qui: [
+    { time:'09:00', title:'Treino físico', sub:'1h30 · Academia', color:'red', tag:'Vôlei', tagClass:'tag-v' },
+    { time:'13:00', title:'Landing page Eleven', sub:'2h · Desenvolvimento', color:'blue', tag:'Eleven', tagClass:'tag-e' },
+    { time:'17:00', title:'Gravação de vídeo', sub:'1h30 · Rotina de vôlei', color:'pink', tag:'Instagram', tagClass:'tag-p' },
+  ],
+  sex: [
+    { time:'07:00', title:'Treino técnico + jogo', sub:'3h · Treino com time', color:'red', tag:'Vôlei', tagClass:'tag-v' },
+    { time:'12:00', title:'Meal prep', sub:'1h · Cozinha', color:'orange', tag:'Pessoal', tagClass:'tag-p' },
+    { time:'16:00', title:'Propostas clientes', sub:'2h · Eleven – 3 propostas', color:'red', tag:'Eleven', tagClass:'tag-e' },
+    { time:'20:00', title:'Tempo livre / família', sub:'Descanso e conexão', color:'green', tag:'Pessoal', tagClass:'tag-p' },
+  ],
+  sab: [
+    { time:'10:00', title:'Jogo / treino coletivo', sub:'2h · Vôlei de praia', color:'red', tag:'Vôlei', tagClass:'tag-v' },
+    { time:'14:00', title:'Conteúdo lifestyle', sub:'2h · Fotos + gravação', color:'pink', tag:'Instagram', tagClass:'tag-p' },
+    { time:'19:00', title:'Jantar com amigos', sub:'Pessoal', color:'orange', tag:'Pessoal', tagClass:'tag-p' },
+  ],
+  dom: [
+    { time:'09:00', title:'Oração e gratidão', sub:'30min · Rotina matinal', color:'pink', tag:'Pessoal', tagClass:'tag-p' },
+    { time:'11:00', title:'Planejamento da semana', sub:'1h · Revisão de metas', color:'blue', tag:'Pessoal', tagClass:'tag-p' },
+    { time:'16:00', title:'Descanso ativo', sub:'Caminhada ou yoga', color:'green', tag:'Saúde', tagClass:'tag-p' },
+  ],
+};
+
+const dayInfo = {
+  seg: { label:'Segunda', date:'21 set' },
+  ter: { label:'Terça',   date:'22 set' },
+  qua: { label:'Quarta',  date:'23 set' },
+  qui: { label:'Quinta',  date:'24 set' },
+  sex: { label:'Sexta',   date:'25 set' },
+  sab: { label:'Sábado',  date:'26 set' },
+  dom: { label:'Domingo', date:'27 set' },
+};
+
+let currentDay = 'seg';
+
+function selDay(el, day) {
+  document.querySelectorAll('.week-day').forEach(d => d.classList.remove('sel'));
+  el.classList.add('sel');
+  currentDay = day;
+  renderAgenda(day);
+}
+
+function renderAgenda(day) {
+  const info = dayInfo[day];
+  document.getElementById('agenda-day-label').textContent = info.label;
+  document.getElementById('agenda-day-date').textContent = '· ' + info.date;
+  const events = agendaData[day] || [];
+  document.getElementById('agenda-timeline').innerHTML = events.map((ev, i) =>
+    `<div class="agenda-item" onclick="editEvent(${i},'${day}')">
+      <div class="agenda-time-col"><div class="agenda-time">${ev.time}</div></div>
+      <div class="agenda-block ${ev.color}">
+        <div class="a-title">${ev.title}</div>
+        <div class="a-sub">${ev.sub}</div>
+        <div class="a-tag ${ev.tagClass}">${ev.tag}</div>
+      </div>
+    </div>`
+  ).join('');
+}
+
+// Render default day on load
+renderAgenda('seg');
+
+/* ══════════════════════════════════════
+   PERSISTÊNCIA — localStorage
+══════════════════════════════════════ */
+
+// ── Agenda ──
+function saveAgenda() {
+  try { localStorage.setItem('claudinha_agenda', JSON.stringify(agendaData)); } catch(e) {}
+}
+function loadAgenda() {
+  try {
+    const s = localStorage.getItem('claudinha_agenda');
+    if (s) {
+      const d = JSON.parse(s);
+      Object.keys(d).forEach(k => { if (agendaData[k] !== undefined) agendaData[k] = d[k]; });
+    }
+  } catch(e) {}
+}
+
+// ── Tarefas ──
+function saveTasks() {
+  try {
+    const sections = {};
+    document.querySelectorAll('.task-section').forEach((sec, si) => {
+      const items = [];
+      sec.querySelectorAll('.task-item').forEach(item => {
+        items.push({
+          name: item.querySelector('.task-name').textContent,
+          done: item.classList.contains('done'),
+          pri:  item.querySelector('.task-pri') ? item.querySelector('.task-pri').textContent : '📌'
+        });
+      });
+      const titleEl = sec.querySelector('.pref-title');
+      sections[si] = { title: titleEl ? titleEl.textContent : '', items };
+    });
+    localStorage.setItem('claudinha_tasks', JSON.stringify(sections));
+  } catch(e) {}
+}
+
+function loadTasks() {
+  try {
+    const s = localStorage.getItem('claudinha_tasks');
+    if (!s) return;
+    const sections = JSON.parse(s);
+    const allSecs = document.querySelectorAll('.task-section');
+    Object.keys(sections).forEach(si => {
+      const sec = allSecs[si];
+      if (!sec) return;
+      const addBtn = sec.querySelector('.task-add');
+      // Remove itens antigos (mantém título e botão adicionar)
+      sec.querySelectorAll('.task-item').forEach(i => i.remove());
+      sections[si].items.forEach(item => {
+        const el = document.createElement('div');
+        el.className = 'task-item' + (item.done ? ' done' : '');
+        el.innerHTML = `
+          <div class="task-check" onclick="toggleTask(this.parentElement)"></div>
+          <span class="task-name" onclick="editTask(this.parentElement)">${item.name}</span>
+          <span class="task-pri">${item.pri}</span>
+          <div class="task-options-btn" onclick="showTaskOptions(this.parentElement,event)">···</div>
+        `;
+        sec.insertBefore(el, addBtn);
+      });
+    });
+  } catch(e) {}
+}
+
+// Carrega dados salvos ao iniciar
+loadAgenda();
+renderAgenda('seg');
+loadTasks();
+
+/* ══════════════════════════════════════
+   IDEIAS — data + render + CRUD
+══════════════════════════════════════ */
+let ideasData = [
+  { id: Date.now()+1, text: 'Reel mostrando um dia de treino na Alemanha', cat: 'Conteúdo' },
+  { id: Date.now()+2, text: 'Série de posts: "Mitos do intercâmbio esportivo"', cat: 'Eleven' },
+  { id: Date.now()+3, text: 'Vídeo com os bastidores do vestiário pós-jogo', cat: 'Conteúdo' },
+  { id: Date.now()+4, text: 'Criar newsletter mensal da Eleven', cat: 'Eleven' },
+  { id: Date.now()+5, text: 'Fazer vídeo de rotina matinal antes do treino', cat: 'Vôlei' },
+];
+
+let ideiaFilter = 'Todas';
+
+const catDots = { 'Conteúdo':'var(--pink)', 'Eleven':'var(--blue)', 'Vôlei':'var(--rose)', 'Pessoal':'var(--green)' };
+
+function saveIdeas() {
+  try { localStorage.setItem('claudinha_ideas', JSON.stringify(ideasData)); } catch(e) {}
+}
+function loadIdeas() {
+  try {
+    const s = localStorage.getItem('claudinha_ideas');
+    if (s) ideasData = JSON.parse(s);
+  } catch(e) {}
+}
+
+function renderIdeas() {
+  const list = document.getElementById('ideas-list');
+  if (!list) return;
+  const filtered = ideiaFilter === 'Todas' ? ideasData : ideasData.filter(i => i.cat === ideiaFilter);
+  if (filtered.length === 0) {
+    list.innerHTML = `<div style="text-align:center;padding:32px 0;color:var(--t3);font-size:14px;">Nenhuma ideia aqui ainda 💭</div>`;
+    return;
+  }
+  list.innerHTML = filtered.map(idea => {
+    const dotColor = catDots[idea.cat] || 'var(--t3)';
+    return `<div class="idea-item" data-id="${idea.id}">
+      <div class="idea-dot" style="background:${dotColor};box-shadow:0 0 8px ${dotColor};"></div>
+      <div style="flex:1;min-width:0;" onclick="editIdea(${idea.id})">
+        <div class="idea-text">${idea.text}</div>
+        <div class="idea-cat">${idea.cat}</div>
+      </div>
+      <div class="idea-opts" onclick="deleteIdeaConfirm(${idea.id})">✕</div>
+    </div>`;
+  }).join('');
+}
+
+function filterIdeas(btn, cat) {
+  document.querySelectorAll('.icat-btn').forEach(b => b.classList.remove('on'));
+  btn.classList.add('on');
+  ideiaFilter = cat;
+  renderIdeas();
+}
+
+function addIdea() {
+  currentEdit = { type: 'newIdea' };
+  openModal(`
+    <div class="modal-title">Nova ideia 💡</div>
+    <div class="modal-field">
+      <label class="modal-label">Ideia</label>
+      <input class="modal-input" id="idea-text-input" placeholder="Qual é a ideia?" type="text" autofocus>
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">Categoria</label>
+      <select class="modal-input" id="idea-cat-input" style="cursor:pointer;">
+        <option value="Conteúdo">Conteúdo</option>
+        <option value="Eleven">Eleven</option>
+        <option value="Vôlei">Vôlei</option>
+        <option value="Pessoal">Pessoal</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn-cancel" onclick="_closeModal()">Cancelar</button>
+      <button class="modal-btn-save" onclick="saveNewIdea()">Salvar ideia</button>
+    </div>
+  `);
+}
+
+function saveNewIdea() {
+  const text = document.getElementById('idea-text-input').value.trim();
+  if (!text) return;
+  const cat = document.getElementById('idea-cat-input').value;
+  ideasData.unshift({ id: Date.now(), text, cat });
+  saveIdeas();
+  _closeModal();
+  renderIdeas();
+}
+
+function editIdea(id) {
+  const idea = ideasData.find(i => i.id === id);
+  if (!idea) return;
+  currentEdit = { type: 'editIdea', id };
+  openModal(`
+    <div class="modal-title">Editar ideia</div>
+    <div class="modal-field">
+      <label class="modal-label">Ideia</label>
+      <input class="modal-input" id="idea-text-input" value="${idea.text}" type="text">
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">Categoria</label>
+      <select class="modal-input" id="idea-cat-input" style="cursor:pointer;">
+        <option value="Conteúdo" ${idea.cat==='Conteúdo'?'selected':''}>Conteúdo</option>
+        <option value="Eleven" ${idea.cat==='Eleven'?'selected':''}>Eleven</option>
+        <option value="Vôlei" ${idea.cat==='Vôlei'?'selected':''}>Vôlei</option>
+        <option value="Pessoal" ${idea.cat==='Pessoal'?'selected':''}>Pessoal</option>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn-cancel" onclick="_closeModal()">Cancelar</button>
+      <button class="modal-btn-save" onclick="saveEditIdea()">Salvar</button>
+    </div>
+    <button class="modal-btn-delete" onclick="deleteIdeaConfirm(${id});_closeModal()">Excluir ideia</button>
+  `);
+}
+
+function saveEditIdea() {
+  const { id } = currentEdit;
+  const idea = ideasData.find(i => i.id === id);
+  if (!idea) return;
+  const text = document.getElementById('idea-text-input').value.trim();
+  const cat  = document.getElementById('idea-cat-input').value;
+  if (text) idea.text = text;
+  idea.cat = cat;
+  saveIdeas();
+  _closeModal();
+  renderIdeas();
+}
+
+function deleteIdeaConfirm(id) {
+  ideasData = ideasData.filter(i => i.id !== id);
+  saveIdeas();
+  renderIdeas();
+}
+
+/* ══════════════════════════════════════
+   WISHLIST — data + render + CRUD
+══════════════════════════════════════ */
+let wishData = [
+  { id: Date.now()+10, name: 'Tênis de treino Asics', emoji: '👟', price: 120, bought: false },
+  { id: Date.now(+11), name: 'Câmera GoPro Hero 12', emoji: '📷', price: 350, bought: false },
+  { id: Date.now()+12, name: 'Joelheira de vôlei', emoji: '🦵', price: 35, bought: true },
+  { id: Date.now()+13, name: 'AirPods Pro', emoji: '🎧', price: 250, bought: false },
+];
+
+function saveWish() {
+  try { localStorage.setItem('claudinha_wish', JSON.stringify(wishData)); } catch(e) {}
+}
+function loadWish() {
+  try {
+    const s = localStorage.getItem('claudinha_wish');
+    if (s) wishData = JSON.parse(s);
+  } catch(e) {}
+}
+
+function renderWish() {
+  const list = document.getElementById('wishlist-list');
+  const totalEl = document.getElementById('wish-total-val');
+  if (!list) return;
+  const pending = wishData.filter(w => !w.bought);
+  const total = pending.reduce((s, w) => s + (parseFloat(w.price) || 0), 0);
+  if (totalEl) totalEl.textContent = '€' + total.toLocaleString('pt-BR', {minimumFractionDigits:0, maximumFractionDigits:0});
+
+  if (wishData.length === 0) {
+    list.innerHTML = `<div style="text-align:center;padding:32px 0;color:var(--t3);font-size:14px;">Sua wishlist está vazia ✨</div>`;
+    return;
+  }
+  // bought items at bottom
+  const sorted = [...wishData].sort((a,b) => a.bought - b.bought);
+  list.innerHTML = sorted.map(w => `
+    <div class="wish-item${w.bought?' bought':''}" data-id="${w.id}">
+      <div class="wish-ico">${w.emoji || '🛍️'}</div>
+      <div class="wish-body" onclick="editWish(${w.id})">
+        <div class="wish-name">${w.name}</div>
+        <div class="wish-price">${w.price ? '€' + parseFloat(w.price).toLocaleString('pt-BR') : 'Sem preço'}</div>
+      </div>
+      <div class="wish-check" onclick="toggleWish(${w.id})"></div>
+      <div class="wish-opts" onclick="deleteWishConfirm(${w.id})">✕</div>
+    </div>
+  `).join('');
+}
+
+function toggleWish(id) {
+  const w = wishData.find(i => i.id === id);
+  if (w) { w.bought = !w.bought; saveWish(); renderWish(); }
+}
+
+function addWish() {
+  currentEdit = { type: 'newWish' };
+  openModal(`
+    <div class="modal-title">Novo item 🛍️</div>
+    <div class="modal-field">
+      <label class="modal-label">Nome</label>
+      <input class="modal-input" id="wish-name-input" placeholder="O que você quer?" type="text" autofocus>
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">Emoji</label>
+      <input class="modal-input" id="wish-emoji-input" placeholder="🛍️" type="text" maxlength="2" style="font-size:22px;letter-spacing:0.1em;">
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">Preço estimado (€)</label>
+      <input class="modal-input" id="wish-price-input" placeholder="0" type="number" inputmode="decimal">
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn-cancel" onclick="_closeModal()">Cancelar</button>
+      <button class="modal-btn-save" onclick="saveNewWish()">Adicionar</button>
+    </div>
+  `);
+}
+
+function saveNewWish() {
+  const name = document.getElementById('wish-name-input').value.trim();
+  if (!name) return;
+  const emoji = document.getElementById('wish-emoji-input').value.trim() || '🛍️';
+  const price = parseFloat(document.getElementById('wish-price-input').value) || 0;
+  wishData.unshift({ id: Date.now(), name, emoji, price, bought: false });
+  saveWish();
+  _closeModal();
+  renderWish();
+}
+
+function editWish(id) {
+  const w = wishData.find(i => i.id === id);
+  if (!w) return;
+  currentEdit = { type: 'editWish', id };
+  openModal(`
+    <div class="modal-title">Editar item</div>
+    <div class="modal-field">
+      <label class="modal-label">Nome</label>
+      <input class="modal-input" id="wish-name-input" value="${w.name}" type="text">
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">Emoji</label>
+      <input class="modal-input" id="wish-emoji-input" value="${w.emoji || '🛍️'}" type="text" maxlength="2" style="font-size:22px;">
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">Preço (€)</label>
+      <input class="modal-input" id="wish-price-input" value="${w.price || ''}" type="number" inputmode="decimal">
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn-cancel" onclick="_closeModal()">Cancelar</button>
+      <button class="modal-btn-save" onclick="saveEditWish()">Salvar</button>
+    </div>
+    <button class="modal-btn-delete" onclick="deleteWishConfirm(${id})">Excluir item</button>
+  `);
+}
+
+function saveEditWish() {
+  const { id } = currentEdit;
+  const w = wishData.find(i => i.id === id);
+  if (!w) return;
+  const name = document.getElementById('wish-name-input').value.trim();
+  const emoji = document.getElementById('wish-emoji-input').value.trim() || '🛍️';
+  const price = parseFloat(document.getElementById('wish-price-input').value) || 0;
+  if (name) w.name = name;
+  w.emoji = emoji;
+  w.price = price;
+  saveWish();
+  _closeModal();
+  renderWish();
+}
+
+function deleteWishConfirm(id) {
+  wishData = wishData.filter(i => i.id !== id);
+  saveWish();
+  _closeModal();
+  renderWish();
+}
+
+// Carrega Ideias e Wishlist após declarações
+loadIdeas();
+loadWish();
+
+/* ══════════════════════════════════════
+   MODAL SYSTEM
+══════════════════════════════════════ */
+let currentEdit = null;
+
+function openModal(html) {
+  document.getElementById('modal-body').innerHTML = html;
+  document.getElementById('modal').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modal')) return;
+  _closeModal();
+}
+
+function _closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  currentEdit = null;
+}
+
+/* ══════════════════════════════════════
+   AGENDA EVENTS — edit / add
+══════════════════════════════════════ */
+function editEvent(idx, day) {
+  const ev = agendaData[day][idx];
+  currentEdit = { type: 'event', idx, day };
+  openModal(`
+    <div class="modal-title">Editar evento</div>
+    <div class="modal-field">
+      <label class="modal-label">Título</label>
+      <input class="modal-input" id="ev-title-input" value="${ev.title}" type="text">
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">Horário</label>
+      <input class="modal-input" id="ev-time-input" value="${ev.time}" type="text" placeholder="00:00">
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">Detalhe</label>
+      <input class="modal-input" id="ev-sub-input" value="${ev.sub}" type="text">
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn-cancel" onclick="_closeModal()">Cancelar</button>
+      <button class="modal-btn-save" onclick="saveEvent()">Salvar</button>
+    </div>
+    <button class="modal-btn-delete" onclick="deleteEvent()">Excluir evento</button>
+  `);
+}
+
+function saveEvent() {
+  const { idx, day } = currentEdit;
+  agendaData[day][idx].title = document.getElementById('ev-title-input').value.trim() || agendaData[day][idx].title;
+  agendaData[day][idx].time  = document.getElementById('ev-time-input').value.trim()  || agendaData[day][idx].time;
+  agendaData[day][idx].sub   = document.getElementById('ev-sub-input').value.trim()   || agendaData[day][idx].sub;
+  saveAgenda();
+  _closeModal();
+  renderAgenda(day);
+}
+
+function deleteEvent() {
+  const { idx, day } = currentEdit;
+  agendaData[day].splice(idx, 1);
+  saveAgenda();
+  _closeModal();
+  renderAgenda(day);
+}
+
+function addEvent() {
+  currentEdit = { type: 'newEvent', day: currentDay };
+  openModal(`
+    <div class="modal-title">Novo evento</div>
+    <div class="modal-field">
+      <label class="modal-label">Título</label>
+      <input class="modal-input" id="ev-title-input" placeholder="Nome do evento" type="text">
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">Horário</label>
+      <input class="modal-input" id="ev-time-input" placeholder="09:00" type="text">
+    </div>
+    <div class="modal-field">
+      <label class="modal-label">Detalhe</label>
+      <input class="modal-input" id="ev-sub-input" placeholder="Duração · Local" type="text">
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn-cancel" onclick="_closeModal()">Cancelar</button>
+      <button class="modal-btn-save" onclick="saveNewEvent()">Adicionar</button>
+    </div>
+  `);
+}
+
+function saveNewEvent() {
+  const title = document.getElementById('ev-title-input').value.trim();
+  if (!title) return;
+  const time = document.getElementById('ev-time-input').value.trim() || '09:00';
+  const sub  = document.getElementById('ev-sub-input').value.trim() || '';
+  const day  = currentEdit.day;
+  agendaData[day].push({ time, title, sub, color: 'blue', tag: 'Pessoal', tagClass: 'tag-p' });
+  agendaData[day].sort((a, b) => a.time.localeCompare(b.time));
+  saveAgenda();
+  _closeModal();
+  renderAgenda(day);
+}
+
+/* ══════════════════════════════════════
+   TASKS — toggle / edit / delete / add
+══════════════════════════════════════ */
+function toggleTask(el) {
+  el.classList.toggle('done');
+  el.style.transform = 'scale(0.97)';
+  setTimeout(() => { el.style.transform = ''; saveTasks(); }, 150);
+}
+
+function editTask(taskEl) {
+  currentEdit = { type: 'task', el: taskEl };
+  const name = taskEl.querySelector('.task-name').textContent;
+  openModal(`
+    <div class="modal-title">Editar tarefa</div>
+    <div class="modal-field">
+      <label class="modal-label">Nome</label>
+      <input class="modal-input" id="task-name-input" value="${name}" type="text">
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn-cancel" onclick="_closeModal()">Cancelar</button>
+      <button class="modal-btn-save" onclick="saveTask()">Salvar</button>
+    </div>
+    <button class="modal-btn-delete" onclick="deleteTask()">Excluir tarefa</button>
+  `);
+}
+
+function showTaskOptions(taskEl, e) {
+  e.stopPropagation();
+  editTask(taskEl);
+}
+
+function saveTask() {
+  const val = document.getElementById('task-name-input').value.trim();
+  if (val) currentEdit.el.querySelector('.task-name').textContent = val;
+  _closeModal();
+  saveTasks();
+}
+
+function deleteTask() {
+  currentEdit.el.remove();
+  _closeModal();
+  saveTasks();
+}
+
+function addTask(section, group, btnEl) {
+  currentEdit = { type: 'newTask', addBtn: btnEl };
+  openModal(`
+    <div class="modal-title">Nova tarefa</div>
+    <div class="modal-field">
+      <label class="modal-label">Nome</label>
+      <input class="modal-input" id="new-task-input" placeholder="O que precisa fazer?" type="text" autofocus>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn-cancel" onclick="_closeModal()">Cancelar</button>
+      <button class="modal-btn-save" onclick="saveNewTask()">Adicionar</button>
+    </div>
+  `);
+}
+
+function saveNewTask() {
+  const name = document.getElementById('new-task-input').value.trim();
+  if (!name) return;
+  const addBtn = currentEdit.addBtn;
+  const section_el = addBtn.closest('.task-section');
+  const item = document.createElement('div');
+  item.className = 'task-item';
+  item.innerHTML = `
+    <div class="task-check" onclick="toggleTask(this.parentElement)"></div>
+    <span class="task-name" onclick="editTask(this.parentElement)">${name}</span>
+    <span class="task-pri">📌</span>
+    <div class="task-options-btn" onclick="showTaskOptions(this.parentElement,event)">···</div>
+  `;
+  section_el.insertBefore(item, addBtn);
+  _closeModal();
+  saveTasks();
+}
+
+/* ══════════════════════════════════════
+   MOOD
+══════════════════════════════════════ */
+function pickMood(el) {
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+/* ══════════════════════════════════════
+   VERSE HEART
+══════════════════════════════════════ */
+function heartVerse() {
+  const h = document.getElementById('v-heart');
+  const on = h.textContent === '♥';
+  h.textContent = on ? '♡' : '♥';
+  h.style.color = on ? '' : 'var(--rose)';
+  h.style.transform = 'scale(1.3)';
+  setTimeout(() => { h.style.transform = ''; }, 200);
+}
+
+/* ══════════════════════════════════════
+   CHAT
+══════════════════════════════════════ */
+/* Respostas ainda são de demonstração: na fase 2 elas vêm da IA de verdade. */
+const AGENTS = {
+  claudinha: {
+    name: 'Claudinha', emo: '🌸', letter: 'C',
+    grad: 'linear-gradient(135deg,#D4507A,#E8547A 50%,#9B8EC4)', glow: 'rgba(212,80,122,0.4)',
+    intro: () => `Oi, Laura! 🌟 ${saudacao()}! Como posso te ajudar hoje?`,
+    suggs: ['📋 Resumo do meu dia', '🎯 Minhas metas da semana', '🗓️ Planejar amanhã', '🛒 Adicionar no mercado'],
+    answers: {
+      '📋 Resumo do meu dia': 'Claro! Hoje você tem: Treino técnico às 9h, Reunião Eleven às 14:30, e Leitura às 21:30. Você ainda tem 3 tarefas pendentes. Quer priorizar alguma?',
+      '🎯 Minhas metas da semana': 'Você está ótima! ✅ Treinos: 3/4 (75%) ✅ Posts: 1/3 (33%), aqui dá pra caprichar mais! ✅ Eleven: 2/5 (40%). No geral: muito bem! 💪',
+      '🗓️ Planejar amanhã': 'Bora! Me conta: qual é a UMA coisa que, se você fizer amanhã, o dia já valeu? A gente monta o resto em volta dela. ✨',
+      '🛒 Adicionar no mercado': 'Me fala os itens que eu anoto! 🛒 (Em breve isso vai direto pra sua lista Mercado nos Lembretes.)',
+    },
+    fallback: [
+      'Entendido! Vou anotar isso pra você. 💪',
+      'Boa ideia! Quer que eu coloque isso na sua agenda?',
+      'Anotado! Posso te mandar um lembrete antes? ⏰',
+      'Você consegue! Vai com calma, uma coisa de cada vez. 🧘',
+    ],
+  },
+  coach: {
+    name: 'Coach', emo: '🏐', letter: '🏐',
+    grad: 'linear-gradient(135deg,#3DBFA0,#22a88a)', glow: 'rgba(61,191,160,0.45)',
+    intro: () => 'E aí, atleta! 🏐 Sou sua coach. Bora falar de treino, recuperação ou jogo?',
+    suggs: ['💪 Treinos da semana', '🧊 Recuperação pós-jogo', '🏋️ Plano de academia'],
+    answers: {
+      '💪 Treinos da semana': 'Você já fez 3 de 4 treinos essa semana. Falta 1! Se encaixar amanhã cedo, fecha a semana com 100%. 🔥',
+      '🧊 Recuperação pós-jogo': 'Pós-jogo: hidrata bem, proteína em até 1h, 10 min de alongamento leve e dorme cedo. Amanhã, só mobilidade. 😴',
+      '🏋️ Plano de academia': 'Pra temporada eu sugiro 2x por semana: um dia de membros inferiores + core, outro de superiores + prevenção de ombro. Quer que eu detalhe?',
+    },
+    fallback: ['Boa! Corpo descansado joga melhor. 💪', 'Anotado, atleta! Quer que eu coloque na agenda de treinos?', 'Isso! Constância vale mais que intensidade. 🏐'],
+  },
+  financas: {
+    name: 'Finanças', emo: '💰', letter: '💰',
+    grad: 'linear-gradient(135deg,#FF8C42,#f0a35e)', glow: 'rgba(255,140,66,0.45)',
+    intro: () => 'Oi! 💰 Sou sua parceira de finanças. Logo vou ler seus dados do Bolso (só ler, nunca apagar nada!).',
+    suggs: ['📊 Quanto gastei esse mês?', '🎯 Como tá meu orçamento?', '🛍️ Posso comprar algo da wishlist?'],
+    answers: {
+      '📊 Quanto gastei esse mês?': 'Assim que eu estiver ligada ao Bolso, te mostro isso por categoria, certinho. 📊 Falta pouco!',
+      '🎯 Como tá meu orçamento?': 'Quando eu ler seus orçamentos do Bolso, vou te dizer quais categorias estão no limite e onde ainda tem folga. 😉',
+      '🛍️ Posso comprar algo da wishlist?': 'Boa pergunta! Vou cruzar sua wishlist com o orçamento do mês do Bolso e te dizer o que cabe sem culpa. 🛍️',
+    },
+    fallback: ['Anotado! Quando eu tiver acesso ao Bolso, faço essa conta pra você. 💰', 'Boa! Dinheiro organizado = cabeça tranquila. 😌'],
+  },
+  eleven: {
+    name: 'Eleven', emo: '🚀', letter: '11',
+    grad: 'linear-gradient(135deg,#5B8DEF,#3A6FD8)', glow: 'rgba(91,141,239,0.45)',
+    intro: () => 'Bora fazer a Eleven crescer! 🚀 O que vamos destravar hoje?',
+    suggs: ['🚀 Próximos passos Eleven', '📝 Proposta para clientes', '💡 Ideia de parceria'],
+    answers: {
+      '🚀 Próximos passos Eleven': 'Para o lançamento da Eleven, os próximos passos são: 1. Finalizar landing page 🌐 2. Redigir proposta para os primeiros 3 clientes 📄 3. Post de apresentação no Instagram 📱. Por onde quer começar?',
+      '📝 Proposta para clientes': 'Uma boa proposta tem: o problema do atleta, como a Eleven resolve, etapas, prazo e investimento. Quer que eu monte um modelo?',
+      '💡 Ideia de parceria': 'Que tal clubes e escolinhas de vôlei? Eles têm os atletas e você tem o caminho pro intercâmbio. Win-win! 🤝',
+    },
+    fallback: ['Anotado nas tarefas da Eleven! 🚀', 'Ótimo ponto. Quer transformar isso numa tarefa com prazo?'],
+  },
+  conteudo: {
+    name: 'Conteúdo', emo: '📱', letter: '📱',
+    grad: 'linear-gradient(135deg,#E8547A,#FFB4A0)', glow: 'rgba(232,84,122,0.4)',
+    intro: () => 'Oi, criadora! 📱 Vamos pensar no próximo post?',
+    suggs: ['📱 Ideias de conteúdo', '🎬 Roteiro de Reels', '✍️ Legenda pra post'],
+    answers: {
+      '📱 Ideias de conteúdo': 'Algumas ideias pra você: 1. "Rotina de treino de uma atleta profissional" 2. "Como equilibro esporte e empresa" 3. "O que é intercâmbio esportivo?" (ótimo pra Eleven também!) Quer que eu desenvolva alguma?',
+      '🎬 Roteiro de Reels': 'Gancho (2s): "Ninguém te conta isso sobre jogar fora do Brasil…" → 3 verdades rápidas → fecha com "Me segue pra parte 2". 🎬',
+      '✍️ Legenda pra post': 'Me manda o tema ou a foto que eu escrevo 3 opções de legenda, uma curtinha, uma storytelling e uma com CTA. ✍️',
+    },
+    fallback: ['Amei! Isso dá um ótimo post. 📸', 'Anotado nas ideias de conteúdo! 💡'],
+  },
+};
+
+function saudacao() {
+  const h = new Date().getHours();
+  return h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+}
+
+function lsGet(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+
+let currentAgent = lsGet('claudinha_agent', 'claudinha');
+if (!AGENTS[currentAgent]) currentAgent = 'claudinha';
+let chats = lsGet('claudinha_chats', {});
+let fallbackIdx = 0;
+let usedVoice = false;
+
+function renderAgentStrip() {
+  const strip = document.getElementById('agent-strip');
+  strip.innerHTML = Object.entries(AGENTS).map(([id, a]) =>
+    `<div class="agent-chip${id === currentAgent ? ' on' : ''}" style="${id === currentAgent ? 'background:' + a.grad : ''}" onclick="setAgent('${id}')"><span class="a-emo">${a.emo}</span>${a.name}</div>`
+  ).join('');
+  const on = strip.querySelector('.agent-chip.on');
+  if (on) strip.scrollTo({ left: on.offsetLeft - 16, behavior: 'smooth' });
+}
+
+function setAgent(id) {
+  currentAgent = id;
+  lsSet('claudinha_agent', id);
+  const a = AGENTS[id];
+  const orb = document.getElementById('chat-orb');
+  orb.textContent = a.letter;
+  orb.style.background = a.grad;
+  orb.style.boxShadow = '0 0 18px ' + a.glow;
+  orb.style.fontSize = a.letter.length > 1 && /\d/.test(a.letter) ? '16px' : '19px';
+  document.getElementById('chat-title').textContent = a.name;
+  renderAgentStrip();
+  renderChat();
+}
+
+function renderChat() {
+  const a = AGENTS[currentAgent];
+  const scroll = document.getElementById('chat-scroll');
+  scroll.innerHTML = '';
+  if (!chats[currentAgent] || !chats[currentAgent].length) {
+    chats[currentAgent] = [{ t: a.intro(), c: 'chat-c' }];
+  }
+  chats[currentAgent].forEach(m => appendMsg(m.t, m.c, false));
+  document.getElementById('chat-suggs').innerHTML =
+    a.suggs.map(s => `<div class="sugg" onclick="sendSugg(this)">${s}</div>`).join('');
+}
+
+function appendMsg(text, cls, save = true) {
+  const scroll = document.getElementById('chat-scroll');
+  const b = document.createElement('div');
+  b.className = 'chat-bubble ' + cls;
+  b.textContent = text;
+  scroll.appendChild(b);
+  scroll.scrollTop = scroll.scrollHeight;
+  if (save) {
+    (chats[currentAgent] = chats[currentAgent] || []).push({ t: text, c: cls });
+    chats[currentAgent] = chats[currentAgent].slice(-60);
+    lsSet('claudinha_chats', chats);
+  }
+}
+
+function reply(text) {
+  const scroll = document.getElementById('chat-scroll');
+  const typing = document.createElement('div');
+  typing.className = 'chat-typing';
+  typing.innerHTML = '<span></span><span></span><span></span>';
+  scroll.appendChild(typing);
+  scroll.scrollTop = scroll.scrollHeight;
+  const speakIt = voiceOn || usedVoice;
+  usedVoice = false;
+  setTimeout(() => {
+    typing.remove();
+    appendMsg(text, 'chat-c');
+    if (speakIt) speak(text);
+  }, 700 + Math.random() * 600);
+}
+
+function nextFallback() {
+  const f = AGENTS[currentAgent].fallback;
+  return f[fallbackIdx++ % f.length];
+}
+
+function sendMsg() {
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+  if (!text) return;
+  appendMsg(text, 'chat-u');
+  input.value = '';
+  input.style.height = '';
+  reply(nextFallback());
+}
+
+function sendSugg(el) {
+  const text = el.textContent;
+  appendMsg(text, 'chat-u');
+  el.style.opacity = '0.4';
+  reply(AGENTS[currentAgent].answers[text] || nextFallback());
+}
+
+/* ══════════════════════════════════════
+   VOZ: falar (microfone) e ouvir (leitura em voz alta)
+══════════════════════════════════════ */
+let voiceOn = lsGet('claudinha_voice', false);
+let rec = null, recOn = false;
+
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function pickVoice() {
+  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+  const pt = vs.filter(v => v.lang && v.lang.toLowerCase().startsWith('pt'));
+  const br = pt.filter(v => /br/i.test(v.lang));
+  const pool = br.length ? br : pt;
+  return pool.find(v => /luciana|francisca|thalita|google/i.test(v.name)) || pool[0] || null;
+}
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  speechSynthesis.cancel();
+  const clean = text.replace(/[\p{Extended_Pictographic}️‍]/gu, '').trim();
+  if (!clean) return;
+  const u = new SpeechSynthesisUtterance(clean);
+  u.lang = 'pt-BR';
+  const v = pickVoice();
+  if (v) u.voice = v;
+  u.rate = 1.05;
+  speechSynthesis.speak(u);
+}
+
+function paintVoiceBtn() {
+  const b = document.getElementById('voice-btn');
+  b.textContent = voiceOn ? '🔊' : '🔈';
+  b.classList.toggle('on', voiceOn);
+}
+
+function toggleVoice() {
+  if (!('speechSynthesis' in window)) { toast('Esse navegador não consegue ler em voz alta 😕'); return; }
+  voiceOn = !voiceOn;
+  lsSet('claudinha_voice', voiceOn);
+  paintVoiceBtn();
+  if (voiceOn) speak('Voz ligada! Agora eu leio minhas respostas pra você.');
+  else { speechSynthesis.cancel(); toast('Voz desligada'); }
+}
+
+function toggleMic() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { toast('Esse navegador não reconhece voz. No iPhone, abre no Safari 🎙️'); return; }
+  if (recOn) { rec.stop(); return; }
+  const input = document.getElementById('chat-input');
+  const mic = document.getElementById('chat-mic');
+  const base = input.value.trim() ? input.value.trim() + ' ' : '';
+  if (window.speechSynthesis) speechSynthesis.cancel();
+  rec = new SR();
+  rec.lang = 'pt-BR';
+  rec.interimResults = true;
+  rec.continuous = false;
+  rec.onresult = e => {
+    let t = '';
+    for (let i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+    input.value = base + t;
+    autoResize(input);
+  };
+  rec.onerror = e => {
+    if (e.error === 'not-allowed' || e.error === 'service-not-allowed') toast('Libera o microfone nas configurações pra eu te ouvir 🎙️');
+    else if (e.error !== 'no-speech' && e.error !== 'aborted') toast('Não consegui te ouvir, tenta de novo?');
+  };
+  rec.onend = () => {
+    recOn = false;
+    mic.classList.remove('rec');
+    document.getElementById('chat-online').textContent = 'Online agora';
+    if (input.value.trim()) { usedVoice = true; sendMsg(); }
+  };
+  try { rec.start(); } catch (e) { toast('Não consegui ligar o microfone'); return; }
+  recOn = true;
+  mic.classList.add('rec');
+  document.getElementById('chat-online').textContent = 'Ouvindo…';
+}
+
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
+
+/* ══════════════════════════════════════
+   DATA, HORA E SAUDAÇÃO DE VERDADE
+══════════════════════════════════════ */
+function updateClock() {
+  const now = new Date();
+  const hhmm = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  document.querySelectorAll('.sbar > span:first-child').forEach(s => s.textContent = hhmm);
+  const d = now.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
+  document.getElementById('date-sub').textContent = d.charAt(0).toUpperCase() + d.slice(1);
+  document.getElementById('greet').textContent = `${saudacao()}, Laura 👋`;
+}
+
+/* ══════════════════════════════════════
+   CLIMA PELA LOCALIZAÇÃO (Open-Meteo, grátis)
+══════════════════════════════════════ */
+const WEATHER_DEFAULT = { lat: 48.45, lon: 12.36, city: 'Vilsbiburg', cc: 'DE' };
+
+function wInfo(code) {
+  if (code === 0) return ['☀️', 'Céu limpo'];
+  if (code <= 2) return ['🌤️', 'Poucas nuvens'];
+  if (code === 3) return ['☁️', 'Nublado'];
+  if (code <= 48) return ['🌫️', 'Neblina'];
+  if (code <= 57) return ['🌦️', 'Garoa'];
+  if (code <= 67) return ['🌧️', 'Chuva'];
+  if (code <= 77) return ['❄️', 'Neve'];
+  if (code <= 82) return ['🌧️', 'Pancadas de chuva'];
+  if (code <= 86) return ['🌨️', 'Neve'];
+  return ['⛈️', 'Tempestade'];
+}
+
+function flag(cc) {
+  if (!cc || cc.length !== 2) return '';
+  return String.fromCodePoint(...[...cc.toUpperCase()].map(c => 0x1F1E6 + c.charCodeAt(0) - 65));
+}
+
+function getPosition() {
+  return new Promise((resolve, reject) => {
+    if (!navigator.geolocation) return reject(new Error('sem geolocalização'));
+    navigator.geolocation.getCurrentPosition(
+      p => resolve({ lat: +p.coords.latitude.toFixed(2), lon: +p.coords.longitude.toFixed(2) }),
+      reject,
+      { timeout: 8000, maximumAge: 30 * 60 * 1000 }
+    );
+  });
+}
+
+async function cityFor(lat, lon) {
+  try {
+    const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lon}&localityLanguage=pt`);
+    const j = await r.json();
+    return { city: j.city || j.locality || j.principalSubdivision || '', cc: j.countryCode || '' };
+  } catch (e) { return { city: '', cc: '' }; }
+}
+
+function paintWeather(w) {
+  const [ico, desc] = wInfo(w.code);
+  document.getElementById('wtemp').textContent = `${Math.round(w.temp)}°`;
+  const city = document.getElementById('wcity');
+  city.textContent = `${ico} ${w.city || 'Aqui'} ${flag(w.cc)}`.trim();
+  city.title = `${desc} · mín ${Math.round(w.min)}° / máx ${Math.round(w.max)}°`;
+}
+
+async function loadWeather(force) {
+  const cached = lsGet('claudinha_weather', null);
+  if (cached) paintWeather(cached);
+  if (!force && cached && Date.now() - cached.at < 30 * 60 * 1000) return;
+  if (force) document.getElementById('wcity').textContent = 'atualizando…';
+
+  let loc = lsGet('claudinha_loc', null);
+  try {
+    const p = await getPosition();
+    if (!loc || loc.lat !== p.lat || loc.lon !== p.lon) loc = { ...p, ...(await cityFor(p.lat, p.lon)) };
+    lsSet('claudinha_loc', loc);
+  } catch (e) {
+    loc = loc || WEATHER_DEFAULT;
+  }
+  try {
+    const r = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc.lat}&longitude=${loc.lon}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`);
+    const j = await r.json();
+    const w = {
+      temp: j.current.temperature_2m, code: j.current.weather_code,
+      min: j.daily.temperature_2m_min[0], max: j.daily.temperature_2m_max[0],
+      city: loc.city, cc: loc.cc, at: Date.now(),
+    };
+    lsSet('claudinha_weather', w);
+    paintWeather(w);
+  } catch (e) {
+    if (!cached) document.getElementById('wcity').textContent = 'sem conexão';
+  }
+}
+
+/* ══════════════════════════════════════
+   INÍCIO
+══════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', () => {
+  updateClock();
+  setInterval(updateClock, 30 * 1000);
+  loadWeather(false);
+  paintVoiceBtn();
+  setAgent(currentAgent);
+});
+
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMsg(); }
+}
+function autoResize(el) {
+  el.style.height = '';
+  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+}
+</script>
+
+</body></html>
