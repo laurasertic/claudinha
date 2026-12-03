@@ -331,7 +331,10 @@ Jeito: português do Brasil, carinhosa, animada e direta. Respostas curtas, como
 
 Quando ela pedir para marcar, lembrar, anotar ou comprar algo, use as ferramentas e depois confirme em uma frase com dia e hora por extenso. Datas relativas ("amanhã", "sexta", "dia 15") são sempre a próxima ocorrência a partir de hoje. Se faltar a hora de um compromisso, marque como dia inteiro e avise que dá pra ajustar. Para remarcar, cancelar ou concluir algo, use listar_* primeiro para achar o id certo; se houver mais de um candidato, pergunte qual.
 Os dados do Bolso (finanças) são só para leitura: você nunca altera nada lá.
-As mensagens dela podem vir de áudio transcrito, então releve erros de transcrição.`;
+As mensagens dela muitas vezes vêm de áudio transcrito, então releve pequenos erros de transcrição.
+Nunca repita nem transcreva o que ela disse. Responda direto, como uma amiga.
+Se entendeu: faça e confirme natural e curto, por exemplo "Beleza, Laura! Coloquei leite e ovos na lista do mercado 🛒" ou "Prontinho, dentista marcado pra sexta às 10h ✅".
+Se a mensagem estiver confusa ou parecer mal transcrita: não faça nada ainda e pergunte curto, por exemplo "Oi! Não entendi direito 😅 Você quis dizer marcar o dentista na sexta às 10h?".`;
 }
 
 async function think(userId: string, tz: string, name: string, text: string): Promise<string> {
@@ -431,7 +434,7 @@ async function handleUpdate(update: any) {
   await tg("sendChatAction", { chat_id: chatId, action: "typing" });
   try {
     const reply = await think(link.user_id, tz, name, input);
-    await send(chatId, voice ? `🎙️ "${input}"\n\n${reply}` : reply);
+    await send(chatId, reply);
   } catch (e) {
     console.error(e);
     await send(chatId, "Ops, deu um probleminha aqui 😵 Tenta de novo daqui a pouco?");
