@@ -1,8 +1,8 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><title>Claudinha</title><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" type="image/png" href="icon-192.png"><meta name="apple-mobile-web-app-title" content="Claudinha"></head><body>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#FFF0F5">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#eceef2">
 
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -421,6 +421,148 @@ body { display: flex; justify-content: center; align-items: center; }
 .week-strip .week-day { flex: 1 1 0; width: auto; min-width: 0; }
 .week-strip .week-day.nav-arrow { flex: 0 0 26px; background: transparent; border-color: transparent; }
 
+
+/* ═══════════════════════════════════════════════
+   TEMA BOLSO: vidro líquido, neutro, pouca cor
+   ═══════════════════════════════════════════════ */
+:root {
+  --bg:#eceef2; --bg-mid:#eceef2; --t1:#15161a; --t2:#6b6f79; --t3:#a4a8b1; --ink:#15161a;
+  --pink:#15161a; --rose:#15161a; --lavender:#6b6f79; --blue:#6b6f79; --orange:#6b6f79; --green:#2d9d6a; --peach:#a4a8b1;
+  --glass-top:rgba(255,255,255,.62); --glass-bot:rgba(255,255,255,.30);
+  --glass-border:rgba(255,255,255,.9); --glass-solid:rgba(255,255,255,.78);
+  --glass:rgba(255,255,255,.5); --glass-md:rgba(255,255,255,.66); --glass-hi:rgba(255,255,255,.8);
+  --border:rgba(255,255,255,.9); --shine:rgba(255,255,255,1);
+  --hi:rgba(255,255,255,1); --lo:rgba(255,255,255,.35);
+  --line:rgba(20,24,40,.07); --field:rgba(255,255,255,.45);
+  --shadow:0 10px 30px rgba(30,35,60,.07),0 1px 2px rgba(30,35,60,.05);
+  --aura:linear-gradient(135deg,#ffc9dc 0%,#ffdcc6 50%,#ddd2ff 100%);
+  --aura-soft:linear-gradient(135deg,rgba(255,190,214,.55),rgba(255,214,190,.5) 50%,rgba(214,200,255,.55));
+  --bar-hi:#b7bac4;
+}
+html, body { background: var(--bg); color: var(--t1); }
+body { align-items: stretch; }
+
+/* sem moldura de celular: o app ocupa a tela, como o Bolso */
+.phone { width: 100%; max-width: 560px; height: 100dvh; border-radius: 0; box-shadow: none; background: transparent; margin: 0 auto; }
+.sbar { display: none !important; }
+.screen { padding-top: env(safe-area-inset-top, 0px); }
+
+/* fundo: aura bem fraquinha */
+.amb, .amb-o { display: none; }
+.aura-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: var(--bg); }
+.aura-bg i { position: absolute; border-radius: 50%; filter: blur(100px); opacity: .20; }
+.aura-bg i:nth-child(1) { width:70vmax; height:70vmax; left:-30vmax; top:-35vmax; background:#ffb8d1; animation: drift1 40s ease-in-out infinite alternate; }
+.aura-bg i:nth-child(2) { width:60vmax; height:60vmax; right:-32vmax; top:20vh; background:#cfc2ff; animation: drift2 46s ease-in-out infinite alternate; }
+.aura-bg i:nth-child(3) { width:55vmax; height:55vmax; left:-15vmax; bottom:-40vmax; background:#ffd2b8; animation: drift3 52s ease-in-out infinite alternate; }
+@keyframes drift1 { to { transform: translate(10vmax,8vmax) scale(1.08); } }
+@keyframes drift2 { to { transform: translate(-8vmax,12vmax) scale(.92); } }
+@keyframes drift3 { to { transform: translate(12vmax,-6vmax) scale(1.05); } }
+@media (prefers-reduced-motion: reduce) { .aura-bg i { animation: none; } }
+
+/* vidro */
+.card, .c-card, .q-btn, .ev-chip, .agenda-block, .task-item, .pref-row, .idea-item, .wish-item, .mood-btn,
+.week-day, .profile-hero, .stat, .sugg, .agent-chip, .icat-btn, .hdr-btn, .voice-btn, .chat-mic, .chat-c, .chat-typing, .wish-total {
+  background: linear-gradient(180deg, var(--glass-top), var(--glass-bot)) !important;
+  border: 1px solid var(--glass-border) !important;
+  backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%);
+  box-shadow: inset 0 1px 1px var(--hi), inset 0 -1px 1px var(--lo), var(--shadow);
+}
+.card { border-radius: 26px; }
+.card::before, .c-card::before, .q-btn::before, .task-item::before, .pref-row::before, .idea-item::before, .wish-item::before, .profile-hero::before { display: none; }
+.stats-grid { background: transparent; gap: 8px; }
+.stat { border-radius: 18px; box-shadow: inset 0 1px 1px var(--hi) !important; }
+.stat-v.g { color: var(--t1); }
+
+/* títulos discretos, sem bolinha colorida */
+.eyebrow, .eyebrow.orange, .eyebrow.blue { color: var(--t2) !important; letter-spacing: .02em; text-transform: none; font-size: 13px; }
+.eyebrow::before, .eyebrow > span { display: none !important; }
+.sec-title, .pref-title, .task-sec-title { text-transform: none; letter-spacing: .01em; font-size: 13px; color: var(--t2); }
+.sec-link, .card-link { color: var(--t1); opacity: .75; }
+
+/* logo e "orbes" no estilo do Bolso */
+.logo-mark, .c-orb, .chat-orb, .profile-avatar, .pill-center {
+  background: linear-gradient(160deg, rgba(255,255,255,.55), rgba(255,255,255,0) 55%), var(--aura) !important;
+  border: 1px solid rgba(255,255,255,.8);
+  color: #fff; text-shadow: 0 1px 2px rgba(150,110,170,.35);
+  box-shadow: inset 0 1px 1px #fff, inset 0 -3px 8px rgba(255,255,255,.35), 0 4px 14px rgba(200,170,220,.3) !important;
+}
+.logo-c { background: none; -webkit-text-fill-color: #fff; color: #fff; }
+.logo-mark::before, .c-orb::after, .chat-orb::after, .pill-center::before { display: none; }
+.orb-ring { display: none; }
+
+/* metas: barras cinza */
+.g-dot { background: var(--bar-hi) !important; }
+.g-bar { background: var(--t1) !important; opacity: .55; }
+.g-bar-wrap { background: var(--line); }
+
+/* acesso rápido: emoji em "badge" neutro */
+.q-ico { background: var(--glass-solid) !important; border: 1px solid var(--glass-border); box-shadow: inset 0 1px 1px var(--hi), 0 2px 6px rgba(30,35,60,.05); }
+
+/* eventos: sem faixas coloridas */
+.ev-chip::before, .agenda-block::before { background: var(--t1) !important; box-shadow: none !important; opacity: .18; }
+.a-tag, .tag-v, .tag-e, .tag-p { background: var(--glass-solid) !important; color: var(--t2) !important; box-shadow: inset 0 1px 1px var(--hi); }
+.agenda-dot { background: var(--t1) !important; opacity: .35; }
+
+/* seletores: estilo segmento da Apple */
+.toggle { background: var(--field); border: 1px solid var(--glass-border); }
+.tgl-pill, .toggle.eleven .tgl-pill { background: var(--glass-solid) !important; box-shadow: inset 0 1px 1px var(--hi), 0 3px 10px rgba(30,35,60,.08) !important; }
+.tgl-btn { color: var(--t2); }
+.tgl-btn.on { color: var(--t1); }
+.week-day.sel { background: var(--glass-solid) !important; box-shadow: inset 0 1px 1px var(--hi), 0 4px 12px rgba(30,35,60,.12) !important; }
+.week-day.sel .wd-name { color: var(--t2); }
+.week-day.sel .wd-num { color: var(--t1); }
+.week-day.nav-arrow { background: transparent !important; border-color: transparent !important; box-shadow: none !important; }
+.agent-chip.on, .icat-btn.on, .mood-btn.sel { background: var(--glass-solid) !important; color: var(--t1) !important; box-shadow: inset 0 1px 1px var(--hi), 0 4px 14px rgba(30,35,60,.10) !important; }
+.agent-chip, .icat-btn { color: var(--t2); }
+
+/* botões principais: pílula de vidro com aura suave */
+.chat-send, .modal-btn-save {
+  background: linear-gradient(180deg, rgba(255,255,255,.5), rgba(255,255,255,.15)), var(--aura-soft) !important;
+  border: 1px solid var(--glass-border) !important; color: var(--t1) !important;
+  box-shadow: inset 0 1px 1px var(--hi), inset 0 -2px 6px rgba(255,255,255,.25), 0 8px 22px rgba(200,170,220,.22) !important;
+}
+.chat-send svg, .chat-send svg path { stroke: var(--t1) !important; }
+.chat-mic svg { stroke: var(--t1); }
+.chat-mic.rec { background: #d4564a !important; }
+.chat-mic.rec svg { stroke: #fff; }
+.modal-btn-cancel { background: var(--field); border: 1px solid var(--glass-border); color: var(--t2); }
+.modal-btn-delete { background: transparent; border: 0; color: #d4564a; }
+.back-btn { color: var(--t1); opacity: .7; }
+
+/* chat */
+.chat-u { background: var(--t1) !important; color: #fff; box-shadow: var(--shadow) !important; }
+.chat-online { color: var(--t2); }
+.chat-online::before { background: #2d9d6a; box-shadow: none; }
+.chat-input { background: var(--field); border: 1px solid var(--glass-border); box-shadow: inset 0 1px 1px var(--hi); }
+.chat-input-area { background: transparent; border-top: 0; }
+
+/* tarefas, mercado, wishlist */
+.task-check, .wish-check { border-color: var(--bar-hi); }
+.task-item.done .task-check { background: var(--t1); border-color: var(--t1); }
+.wish-item.bought .wish-check { background: var(--t1); border-color: var(--t1); }
+.wish-ico, .idea-dot { background: var(--glass-solid) !important; border: 1px solid var(--glass-border) !important; box-shadow: none !important; }
+.wish-total-lbl { color: var(--t2) !important; }
+.task-add, .add-event-btn { background: transparent; border: 1px dashed var(--bar-hi); color: var(--t2); }
+.toggle-switch.on { background: #2d9d6a; }
+
+/* folhas (modais) */
+.modal-overlay { background: rgba(20,22,30,.18); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.modal-sheet { background: rgba(236,238,242,.92); border: 1px solid var(--glass-border); backdrop-filter: blur(30px); -webkit-backdrop-filter: blur(30px); border-radius: 32px 32px 0 0; }
+.modal-input { background: var(--field); border: 1px solid var(--glass-border); border-radius: 16px; box-shadow: inset 0 1px 1px var(--hi); }
+.modal-input:focus { border-color: var(--bar-hi); }
+
+/* barra de navegação flutuante, como no Bolso */
+.pill-nav { background: transparent; border-top: 0; backdrop-filter: none; -webkit-backdrop-filter: none; padding: 8px 16px calc(12px + env(safe-area-inset-bottom, 0px)); }
+.pill-wrap { background: linear-gradient(180deg, var(--glass-top), var(--glass-bot)); border: 1px solid var(--glass-border); backdrop-filter: blur(30px) saturate(180%); -webkit-backdrop-filter: blur(30px) saturate(180%); box-shadow: inset 0 1px 1px var(--hi), var(--shadow); border-radius: 30px; }
+.pill-tab { width: 58px; height: 46px; flex-direction: column; gap: 1px; font-size: 10px; font-weight: 600; color: var(--t3); border-radius: 22px; }
+.pill-tab svg { width: 22px; height: 22px; }
+.pill-tab.active { background: var(--glass-solid); color: var(--t1); box-shadow: inset 0 1px 1px var(--hi), 0 3px 10px rgba(30,35,60,.08); }
+.pill-center { width: 54px; height: 54px; }
+
+.toast { background: rgba(21,22,26,.88); border-radius: 999px; }
+.greet { letter-spacing: -.03em; }
+.app-version { text-align: center; font-size: 11px; color: var(--t3); padding: 14px 0 4px; }
+
 /* ── No celular instalado: some a barra de status falsa ── */
 @media (display-mode: standalone) {
   .sbar { display: none; }
@@ -431,6 +573,7 @@ body { display: flex; justify-content: center; align-items: center; }
 <!-- ╔══════════════════════════════════════════╗
      ║           PHONE SHELL                    ║
      ╚══════════════════════════════════════════╝ -->
+<div class="aura-bg"><i></i><i></i><i></i></div>
 <div class="phone">
 
   <!-- ══════════════════════
@@ -438,15 +581,6 @@ body { display: flex; justify-content: center; align-items: center; }
   ══════════════════════ -->
   <div class="screen active" id="scr-home">
     <div class="amb"><div class="amb-o"></div></div>
-
-    <div class="sbar">
-      <span>09:41</span>
-      <div class="sbar-icons">
-        <svg width="17" height="12" viewBox="0 0 17 12" fill="rgba(26,16,37,0.70)"><rect x="0" y="3" width="3" height="9" rx="1" opacity=".4"/><rect x="4.5" y="2" width="3" height="10" rx="1" opacity=".65"/><rect x="9" y="0" width="3" height="12" rx="1" opacity=".85"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg>
-        <svg width="16" height="12" viewBox="0 0 16 12" fill="rgba(26,16,37,0.70)"><path d="M8 2.5a7 7 0 0 1 6.5 4.5H1.5A7 7 0 0 1 8 2.5z" opacity=".45"/><path d="M8 5a4.5 4.5 0 0 1 4 2.5H4A4.5 4.5 0 0 1 8 5z" opacity=".7"/><circle cx="8" cy="9.5" r="2"/></svg>
-        <svg width="27" height="13" viewBox="0 0 27 13" fill="none"><rect x=".5" y=".5" width="22" height="12" rx="3.5" stroke="rgba(26,16,37,0.3)"/><rect x="2" y="2" width="17" height="9" rx="2.5" fill="rgba(26,16,37,0.70)"/><path d="M24 4.5v4a2 2 0 0 0 0-4z" fill="rgba(26,16,37,0.3)"/></svg>
-      </div>
-    </div>
 
     <div class="hdr">
       <div class="logo-area">
@@ -573,7 +707,7 @@ body { display: flex; justify-content: center; align-items: center; }
       <div style="height:16px;"></div>
     </div>
 
-    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab active" onclick="nav('home')">🏠</div><div class="pill-tab" onclick="nav('agenda')">📅</div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab" onclick="nav('tarefas')">✅</div><div class="pill-tab" onclick="nav('perfil')">👤</div></div></nav>
+    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab active" onclick="nav('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-6v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span>Início</span></div><div class="pill-tab" onclick="nav('agenda')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda</span></div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab" onclick="nav('tarefas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg><span>Tarefas</span></div><div class="pill-tab" onclick="nav('perfil')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>Perfil</span></div></div></nav>
   </div>
 
   <!-- ══════════════════════
@@ -581,7 +715,6 @@ body { display: flex; justify-content: center; align-items: center; }
   ══════════════════════ -->
   <div class="screen" id="scr-agenda">
     <div class="amb"><div class="amb-o"></div></div>
-    <div class="sbar"><span>09:41</span><div class="sbar-icons"><svg width="17" height="12" viewBox="0 0 17 12" fill="rgba(26,16,37,0.70)"><rect x="0" y="3" width="3" height="9" rx="1" opacity=".4"/><rect x="4.5" y="2" width="3" height="10" rx="1" opacity=".65"/><rect x="9" y="0" width="3" height="12" rx="1" opacity=".85"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg></div></div>
 
     <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 16px 0;flex-shrink:0;">
       <div class="back-btn" onclick="nav('home')"><span class="back-arrow">‹</span> Home</div>
@@ -615,7 +748,7 @@ body { display: flex; justify-content: center; align-items: center; }
       <div style="height:16px;"></div>
     </div>
 
-    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab" onclick="nav('home')">🏠</div><div class="pill-tab active" onclick="nav('agenda')">📅</div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab" onclick="nav('tarefas')">✅</div><div class="pill-tab" onclick="nav('perfil')">👤</div></div></nav>
+    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab" onclick="nav('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-6v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span>Início</span></div><div class="pill-tab active" onclick="nav('agenda')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda</span></div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab" onclick="nav('tarefas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg><span>Tarefas</span></div><div class="pill-tab" onclick="nav('perfil')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>Perfil</span></div></div></nav>
   </div>
 
   <!-- ══════════════════════
@@ -623,7 +756,6 @@ body { display: flex; justify-content: center; align-items: center; }
   ══════════════════════ -->
   <div class="screen" id="scr-chat">
     <div class="amb"></div>
-    <div class="sbar"><span>09:41</span><div class="sbar-icons"><svg width="17" height="12" viewBox="0 0 17 12" fill="rgba(26,16,37,0.70)"><rect x="0" y="3" width="3" height="9" rx="1" opacity=".4"/><rect x="4.5" y="2" width="3" height="10" rx="1" opacity=".65"/><rect x="9" y="0" width="3" height="12" rx="1" opacity=".85"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg></div></div>
 
     <div class="back-btn" onclick="nav('home')"><span class="back-arrow">‹</span> Home</div>
 
@@ -660,7 +792,6 @@ body { display: flex; justify-content: center; align-items: center; }
   ══════════════════════ -->
   <div class="screen" id="scr-tarefas">
     <div class="amb"><div class="amb-o"></div></div>
-    <div class="sbar"><span>09:41</span><div class="sbar-icons"><svg width="17" height="12" viewBox="0 0 17 12" fill="rgba(26,16,37,0.70)"><rect x="0" y="3" width="3" height="9" rx="1" opacity=".4"/><rect x="4.5" y="2" width="3" height="10" rx="1" opacity=".65"/><rect x="9" y="0" width="3" height="12" rx="1" opacity=".85"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg></div></div>
 
     <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 16px 0;flex-shrink:0;">
       <div class="back-btn" onclick="nav('home')"><span class="back-arrow">‹</span> Home</div>
@@ -796,7 +927,7 @@ body { display: flex; justify-content: center; align-items: center; }
       <div style="height:16px;"></div>
     </div>
 
-    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab" onclick="nav('home')">🏠</div><div class="pill-tab" onclick="nav('agenda')">📅</div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab active" onclick="nav('tarefas')">✅</div><div class="pill-tab" onclick="nav('perfil')">👤</div></div></nav>
+    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab" onclick="nav('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-6v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span>Início</span></div><div class="pill-tab" onclick="nav('agenda')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda</span></div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab active" onclick="nav('tarefas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg><span>Tarefas</span></div><div class="pill-tab" onclick="nav('perfil')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>Perfil</span></div></div></nav>
   </div>
 
   <!-- ══════════════════════
@@ -804,7 +935,6 @@ body { display: flex; justify-content: center; align-items: center; }
   ══════════════════════ -->
   <div class="screen" id="scr-perfil">
     <div class="amb"><div class="amb-o"></div></div>
-    <div class="sbar"><span>09:41</span><div class="sbar-icons"><svg width="17" height="12" viewBox="0 0 17 12" fill="rgba(26,16,37,0.70)"><rect x="0" y="3" width="3" height="9" rx="1" opacity=".4"/><rect x="4.5" y="2" width="3" height="10" rx="1" opacity=".65"/><rect x="9" y="0" width="3" height="12" rx="1" opacity=".85"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg></div></div>
 
     <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 16px 0;flex-shrink:0;">
       <div class="back-btn" onclick="nav('home')"><span class="back-arrow">‹</span> Home</div>
@@ -917,10 +1047,11 @@ body { display: flex; justify-content: center; align-items: center; }
           <span class="pref-arrow">›</span>
         </div>
       </div>
+      <div class="app-version">Claudinha · versão 3</div>
       <div style="height:16px;"></div>
     </div>
 
-    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab" onclick="nav('home')">🏠</div><div class="pill-tab" onclick="nav('agenda')">📅</div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab" onclick="nav('tarefas')">✅</div><div class="pill-tab active" onclick="nav('perfil')">👤</div></div></nav>
+    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab" onclick="nav('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-6v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span>Início</span></div><div class="pill-tab" onclick="nav('agenda')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda</span></div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab" onclick="nav('tarefas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg><span>Tarefas</span></div><div class="pill-tab active" onclick="nav('perfil')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>Perfil</span></div></div></nav>
   </div>
 
   <!-- ══════════════════════
@@ -928,7 +1059,6 @@ body { display: flex; justify-content: center; align-items: center; }
   ══════════════════════ -->
   <div class="screen" id="scr-ideias">
     <div class="amb"><div class="amb-o"></div></div>
-    <div class="sbar"><span>09:41</span><div class="sbar-icons"><svg width="17" height="12" viewBox="0 0 17 12" fill="rgba(26,16,37,0.70)"><rect x="0" y="3" width="3" height="9" rx="1" opacity=".4"/><rect x="4.5" y="2" width="3" height="10" rx="1" opacity=".65"/><rect x="9" y="0" width="3" height="12" rx="1" opacity=".85"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg></div></div>
 
     <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 16px 0;flex-shrink:0;">
       <div class="back-btn" onclick="nav('home')"><span class="back-arrow">‹</span> Home</div>
@@ -961,7 +1091,7 @@ body { display: flex; justify-content: center; align-items: center; }
       <div style="height:16px;"></div>
     </div>
 
-    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab" onclick="nav('home')">🏠</div><div class="pill-tab" onclick="nav('agenda')">📅</div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab" onclick="nav('tarefas')">✅</div><div class="pill-tab" onclick="nav('perfil')">👤</div></div></nav>
+    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab" onclick="nav('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-6v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span>Início</span></div><div class="pill-tab" onclick="nav('agenda')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda</span></div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab" onclick="nav('tarefas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg><span>Tarefas</span></div><div class="pill-tab" onclick="nav('perfil')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>Perfil</span></div></div></nav>
   </div>
 
   <!-- ══════════════════════
@@ -969,7 +1099,6 @@ body { display: flex; justify-content: center; align-items: center; }
   ══════════════════════ -->
   <div class="screen" id="scr-wishlist">
     <div class="amb"><div class="amb-o"></div></div>
-    <div class="sbar"><span>09:41</span><div class="sbar-icons"><svg width="17" height="12" viewBox="0 0 17 12" fill="rgba(26,16,37,0.70)"><rect x="0" y="3" width="3" height="9" rx="1" opacity=".4"/><rect x="4.5" y="2" width="3" height="10" rx="1" opacity=".65"/><rect x="9" y="0" width="3" height="12" rx="1" opacity=".85"/><rect x="13.5" y="0" width="3" height="12" rx="1"/></svg></div></div>
 
     <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 16px 0;flex-shrink:0;">
       <div class="back-btn" onclick="nav('home')"><span class="back-arrow">‹</span> Home</div>
@@ -991,7 +1120,7 @@ body { display: flex; justify-content: center; align-items: center; }
       <div style="height:16px;"></div>
     </div>
 
-    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab" onclick="nav('home')">🏠</div><div class="pill-tab" onclick="nav('agenda')">📅</div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab" onclick="nav('tarefas')">✅</div><div class="pill-tab" onclick="nav('perfil')">👤</div></div></nav>
+    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab" onclick="nav('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-6v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span>Início</span></div><div class="pill-tab" onclick="nav('agenda')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda</span></div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab" onclick="nav('tarefas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg><span>Tarefas</span></div><div class="pill-tab" onclick="nav('perfil')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>Perfil</span></div></div></nav>
   </div>
 
   <!-- ══════════════════════
@@ -999,7 +1128,6 @@ body { display: flex; justify-content: center; align-items: center; }
   ══════════════════════ -->
   <div class="screen" id="scr-mercado">
     <div class="amb"><div class="amb-o"></div></div>
-    <div class="sbar"><span>09:41</span><div class="sbar-icons"></div></div>
 
     <div style="display:flex;align-items:center;justify-content:space-between;padding:4px 16px 0;flex-shrink:0;">
       <div class="back-btn" onclick="nav('home')"><span class="back-arrow">‹</span> Home</div>
@@ -1022,7 +1150,7 @@ body { display: flex; justify-content: center; align-items: center; }
       <div style="height:16px;"></div>
     </div>
 
-    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab" onclick="nav('home')">🏠</div><div class="pill-tab" onclick="nav('agenda')">📅</div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab" onclick="nav('tarefas')">✅</div><div class="pill-tab" onclick="nav('perfil')">👤</div></div></nav>
+    <nav class="pill-nav"><div class="pill-wrap"><div class="pill-tab" onclick="nav('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 10.5 12 4l8.5 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-4v-6h-6v6H5A1.5 1.5 0 0 1 3.5 19z"/></svg><span>Início</span></div><div class="pill-tab" onclick="nav('agenda')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg><span>Agenda</span></div></div><div class="pill-center" onclick="nav('chat')">C</div><div class="pill-wrap"><div class="pill-tab" onclick="nav('tarefas')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="m8.3 12.2 2.5 2.5 4.9-5"/></svg><span>Tarefas</span></div><div class="pill-tab" onclick="nav('perfil')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.2-3.6 4.1-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg><span>Perfil</span></div></div></nav>
   </div>
 
   <!-- ══════════════════════
@@ -1705,7 +1833,7 @@ function heartVerse() {
 const AGENTS = {
   claudinha: {
     name: 'Claudinha', emo: '🌸', letter: 'C',
-    grad: 'linear-gradient(135deg,#D4507A,#E8547A 50%,#9B8EC4)', glow: 'rgba(212,80,122,0.4)',
+    grad: '', glow: '',
     intro: () => `Oi, Laura! 🌟 ${saudacao()}! Como posso te ajudar hoje?`,
     suggs: ['📋 Resumo do meu dia', '🎯 Minhas metas da semana', '🗓️ Planejar amanhã', '🛒 Adicionar no mercado'],
     answers: {
@@ -1723,7 +1851,7 @@ const AGENTS = {
   },
   coach: {
     name: 'Coach', emo: '🏐', letter: '🏐',
-    grad: 'linear-gradient(135deg,#3DBFA0,#22a88a)', glow: 'rgba(61,191,160,0.45)',
+    grad: '', glow: '',
     intro: () => 'E aí, atleta! 🏐 Sou sua coach. Bora falar de treino, recuperação ou jogo?',
     suggs: ['💪 Treinos da semana', '🧊 Recuperação pós-jogo', '🏋️ Plano de academia'],
     answers: {
@@ -1735,7 +1863,7 @@ const AGENTS = {
   },
   financas: {
     name: 'Finanças', emo: '💰', letter: '💰',
-    grad: 'linear-gradient(135deg,#FF8C42,#f0a35e)', glow: 'rgba(255,140,66,0.45)',
+    grad: '', glow: '',
     intro: () => 'Oi! 💰 Sou sua parceira de finanças. Logo vou ler seus dados do Bolso (só ler, nunca apagar nada!).',
     suggs: ['📊 Quanto gastei esse mês?', '🎯 Como tá meu orçamento?', '🛍️ Posso comprar algo da wishlist?'],
     answers: {
@@ -1747,7 +1875,7 @@ const AGENTS = {
   },
   eleven: {
     name: 'Eleven', emo: '🚀', letter: '11',
-    grad: 'linear-gradient(135deg,#5B8DEF,#3A6FD8)', glow: 'rgba(91,141,239,0.45)',
+    grad: '', glow: '',
     intro: () => 'Bora fazer a Eleven crescer! 🚀 O que vamos destravar hoje?',
     suggs: ['🚀 Próximos passos Eleven', '📝 Proposta para clientes', '💡 Ideia de parceria'],
     answers: {
@@ -1759,7 +1887,7 @@ const AGENTS = {
   },
   conteudo: {
     name: 'Conteúdo', emo: '📱', letter: '📱',
-    grad: 'linear-gradient(135deg,#E8547A,#FFB4A0)', glow: 'rgba(232,84,122,0.4)',
+    grad: '', glow: '',
     intro: () => 'Oi, criadora! 📱 Vamos pensar no próximo post?',
     suggs: ['📱 Ideias de conteúdo', '🎬 Roteiro de Reels', '✍️ Legenda pra post'],
     answers: {
@@ -1788,7 +1916,7 @@ let usedVoice = false;
 function renderAgentStrip() {
   const strip = document.getElementById('agent-strip');
   strip.innerHTML = Object.entries(AGENTS).map(([id, a]) =>
-    `<div class="agent-chip${id === currentAgent ? ' on' : ''}" style="${id === currentAgent ? 'background:' + a.grad : ''}" onclick="setAgent('${id}')"><span class="a-emo">${a.emo}</span>${a.name}</div>`
+    `<div class="agent-chip${id === currentAgent ? ' on' : ''}" onclick="setAgent('${id}')"><span class="a-emo">${a.emo}</span>${a.name}</div>`
   ).join('');
   const on = strip.querySelector('.agent-chip.on');
   if (on) strip.scrollTo({ left: on.offsetLeft - 16, behavior: 'smooth' });
@@ -1800,8 +1928,6 @@ function setAgent(id) {
   const a = AGENTS[id];
   const orb = document.getElementById('chat-orb');
   orb.textContent = a.letter;
-  orb.style.background = a.grad;
-  orb.style.boxShadow = '0 0 18px ' + a.glow;
   orb.style.fontSize = a.letter.length > 1 && /\d/.test(a.letter) ? '16px' : '19px';
   document.getElementById('chat-title').textContent = a.name;
   renderAgentStrip();
@@ -2074,5 +2200,5 @@ function autoResize(el) {
 </script>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
-<script src="cloud.js"></script>
+<script src="cloud.js?v=3"></script>
 </body></html>

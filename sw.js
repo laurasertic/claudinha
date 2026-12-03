@@ -1,7 +1,7 @@
 // Guarda uma cópia do app pra abrir mesmo sem internet.
 // Sempre tenta a versão mais nova primeiro; se estiver offline, usa a cópia.
-const CACHE = 'claudinha-v2';
-const FILES = ['./', 'index.html', 'cloud.js', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
+const CACHE = 'claudinha-v3';
+const FILES = ['./', 'index.html', 'cloud.js?v=3', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -19,7 +19,7 @@ self.addEventListener('fetch', e => {
   const url = new URL(e.request.url);
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request)
+    fetch(e.request, { cache: 'no-cache' })
       .then(res => {
         const copy = res.clone();
         caches.open(CACHE).then(c => c.put(e.request, copy));

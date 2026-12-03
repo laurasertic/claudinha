@@ -58,7 +58,24 @@ async function cloudLogout() {
   location.reload();
 }
 
+function homeBanner(html, onclick) {
+  let b = document.getElementById('home-banner');
+  if (!b) {
+    b = document.createElement('div');
+    b.id = 'home-banner';
+    b.className = 'card';
+    b.style.cursor = 'pointer';
+    document.querySelector('#scr-home .scroll').prepend(b);
+  }
+  b.hidden = !html;
+  b.innerHTML = html ? `<div class="card-inner" style="display:flex;align-items:center;gap:12px;">${html}<span style="margin-left:auto;color:var(--t3);font-size:20px;">›</span></div>` : '';
+  b.onclick = onclick || null;
+}
+
 async function paintAccount() {
+  if (!cloudUser) {
+    homeBanner(`<span style="font-size:22px;">🔐</span><div><div style="font-weight:600;">Entrar na sua conta</div><div style="font-size:13px;color:var(--t2);">Pra sincronizar e conectar o Telegram</div></div>`, cloudLoginPrompt);
+  }
   const login = document.getElementById('acc-login');
   const user = document.getElementById('acc-user');
   const tgRow = document.getElementById('acc-telegram');
@@ -71,6 +88,7 @@ async function paintAccount() {
   const { data } = await sb.from('claudinha_telegram').select('chat_id').maybeSingle();
   document.getElementById('acc-tg-status').textContent = data ? 'Conectado ✅' : 'Conectar ›';
   tgRow.dataset.linked = data ? '1' : '';
+  homeBanner(data ? '' : `<span style="font-size:22px;">✈️</span><div><div style="font-weight:600;">Conectar o Telegram</div><div style="font-size:13px;color:var(--t2);">Aí é só mandar áudio pra Claudinha</div></div>`, cloudConnectTelegram);
 }
 
 /* ─────────────── Telegram ─────────────── */
